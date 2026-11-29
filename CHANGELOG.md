@@ -2,6 +2,17 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.52.0 · Lab & Guide v0.26.12 (2026-11-20)
+
+### Added
+
+- **Fixed-size messages**: Declare a message with `wire Name(bytes: N)` and place each field at a byte or at bits. `Name.decode(bytes)` gives the value, or `nil` when the bytes are malformed, and `value.encode()` gives the bytes back. Both compile to about the code you would write by hand.
+- **Share a message layout**: `adder layout program.adder Name` prints a wire's layout as JSON, so a tool on another computer can build its side of the message from the same declaration.
+
+### Improved
+
+- **Taking a high byte needs no check**: `Number<u8>(word.shift_right(8))` now knows its result fits in a byte, so it no longer adds a range check.
+
 ## Language v0.51.2 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Improved
