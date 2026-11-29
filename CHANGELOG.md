@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.0 · Lab & Guide v0.26.12 (2026-11-20)
+
+### Added
+
+- **Save with a binding**: `saved: Result of Receipt? <- System.drive[8].save("best", record)` saves `record` each time it changes and holds what the drive answered. Nothing is saved at start, and a value that changes every frame is refused, since each change writes the disk.
+
+### Improved
+
+- **Load status**: The example saves its best score with a binding and shows the read and the save on their own lines.
+
 ## Language v0.52.1 · Lab & Guide v0.26.12 (2026-11-20)
 
 ### Improved
