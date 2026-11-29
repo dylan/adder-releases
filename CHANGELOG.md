@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.51.1 · Lab & Guide v0.26.12 (2026-11-20)
+
+### Fixed
+
+- **Keep saved fractions exact**: Fractional numbers now retain their full value when saved and loaded in the reference interpreter, including inside records and lists.
+
 ## Language v0.51.0 · Lab & Guide v0.26.12 (2026-11-20)
 
 ### Added
