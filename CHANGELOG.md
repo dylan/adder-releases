@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.52.1 · Lab & Guide v0.26.12 (2026-11-20)
+
+### Improved
+
+- **Faster calls that pass a list**: A function called from several places no longer copies a list argument at every call when it is cheaper to read the list where it lies or hand it over by address.
+
 ## Language v0.52.0 · Lab & Guide v0.26.12 (2026-11-20)
 
 ### Added
