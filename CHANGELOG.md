@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.51.2 · Lab & Guide v0.26.12 (2026-11-29)
+
+### Improved
+
+- **More fast memory**: Busy programs can keep more values in fast memory, reducing frame work with a small memory and startup cost to preserve BASIC's state.
+
 ## Language v0.51.1 · Lab & Guide v0.26.12 (2026-11-20)
 
 ### Fixed
