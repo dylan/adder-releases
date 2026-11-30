@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.8 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Fixed
+
+- **Reused numbers after assignment**: Updating a variable and then multiplying or repeatedly adding it no longer combines the new value with a factor from before the update.
+
 ## Language v0.53.7 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
