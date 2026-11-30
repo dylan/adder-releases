@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.3 · Lab & Guide v0.26.12 (2026-11-29)
+
+### Improved
+
+- **Short text on a full row**: Binding a short String to a whole screen row now updates only its own cells; the rest of the row is filled with spaces once, when the program starts.
+
 ## Language v0.53.2 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Improved
