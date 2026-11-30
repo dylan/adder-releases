@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.4 · Lab & Guide v0.26.12 (2026-11-29)
+
+### Improved
+
+- **Scaling by the same number**: `n * 2 / 2` is now just `n`, so it skips the slow 32-bit multiply and divide and still checks that the answer fits.
+
 ## Language v0.53.3 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Improved
