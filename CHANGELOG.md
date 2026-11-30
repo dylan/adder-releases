@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.6 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Steadier startup**: Shared decoding, arithmetic and data-copy loops keep their speed as your program changes, with any added padding shown in the cost report.
+
 ## Language v0.53.5 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
