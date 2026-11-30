@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.7 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Reuse fast memory**: Startup and frame handlers can reuse fast-memory cells for values they no longer need, leaving more room for busy parts of your program.
+
 ## Language v0.53.6 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
