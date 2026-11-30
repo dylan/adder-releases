@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.16 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Fixed
+
+- **Text using a font declared below it**: Writing characters to `System.screen.text` now uses the font bound to `System.screen.font` in that same frame, even when the font binding appears later in your file.
+
 ## Language v0.53.11 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
