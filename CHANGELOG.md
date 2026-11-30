@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.5 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Keep faster memory reads**: Memory-load savings survive startup layout changes when they pay for the extra work within one frame.
+
 ## Language v0.53.4 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Improved
