@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.11 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Smaller clamped updates**: Updates such as `n = n +| 3` skip a limit they cannot cross while keeping the same range.
+
 ## Language v0.53.10 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Fixed
