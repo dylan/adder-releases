@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.9 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Fixed
+
+- **Conversions around list helpers**: Wrapping a list helper such as `count(values[i])` in a matching `Number<...>(...)` conversion now compiles and still checks the index on `values[i]`.
+
 ## Language v0.53.8 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Fixed
