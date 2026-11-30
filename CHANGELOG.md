@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.22 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Faster signed wrapping subtraction**: Subtracting with `-%` into ranges such as `Number<-2048...2047>` uses less memory and fewer cycles.
+
 ## Language v0.53.17 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
