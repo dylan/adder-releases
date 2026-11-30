@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.10 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Fixed
+
+- **Slice assignments inside functions**: Assigning to a slice with a computed endpoint such as `cells[left..<(left + 3)] = cells[0..<3]` now compiles inside a function body just as it does in a loop or handler.
+
 ## Language v0.53.9 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Fixed
