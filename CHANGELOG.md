@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.2 · Lab & Guide v0.26.12 (2026-11-29)
+
+### Improved
+
+- **Faster record updates**: `pair = Pair(x: pair.x + 1, y: pair.y)` now stores only the field that changes, as `pair.x = pair.x + 1` does.
+- **Output groups bound once**: An `output` group bound to one simple value now costs what writing each output out by hand does.
+
 ## Language v0.53.1 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Improved
