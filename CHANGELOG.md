@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.17 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Keep substantial compiler savings**: The compiler can choose a much smaller or faster build when a few bytes or cycles would otherwise rule it out.
+
 ## Language v0.53.16 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Fixed
