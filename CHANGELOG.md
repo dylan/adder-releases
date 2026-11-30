@@ -2,6 +2,14 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.1 · Lab & Guide v0.26.12 (2026-11-29)
+
+### Improved
+
+- **Faster collection pipelines**: `xs |> map(f) :> filter(g)` now builds its answer in place instead of copying each stage's list, so it runs as fast as writing each element out by hand.
+- **Faster sums over short lists**: A `for` loop that adds each item of a short list to a total now runs as the sum written out, when the total can't overflow.
+- **Faster small rings**: A `Ring` of up to eight small items that a program only pushes and samples now costs what shifting a list by hand does.
+
 ## Language v0.53.0 · Lab & Guide v0.26.12 (2026-11-20)
 
 ### Added
