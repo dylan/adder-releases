@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.25 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Smaller assembly handlers**: A variable that an `asm` block changes but nothing waits on no longer costs a spare byte or extra stores each frame.
+
 ## Language v0.53.24 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
