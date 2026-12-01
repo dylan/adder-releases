@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.55.0 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Added
+
+- **Wrap REU row fetches**: Fetch rows from a repeating bank range with `wrap:`. Rows a whole number of pages apart can transfer faster with or without wrapping.
+
 ## Language v0.54.0 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Added
