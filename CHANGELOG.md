@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.55.1 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Loop in changing assembly**: Copy or update a list in assembly with a counted loop, or declare its cycle budget when the compiler cannot count the iterations.
+
 ## Language v0.55.0 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Added
