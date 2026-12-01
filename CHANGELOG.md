@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.54.0 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Added
+
+- **State-changing assembly functions**: Write a struct's own fields or a function's `mut` arguments in assembly, with checked writes and a cycle bound at each call.
+
 ## Language v0.53.30 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Improved
