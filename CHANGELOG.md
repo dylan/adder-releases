@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.30 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Faster frame handlers**: Code under `when System.screen.frame` no longer checks a condition that is always true, saving a few bytes and cycles every frame.
+
 ## Language v0.53.29 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Improved
