@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.55.4 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Faster canvas updates**: The compiler can spend a few more bytes to keep a busy loop on one memory page when the worst frame saves at least 32 cycles on every video standard.
+
 ## Language v0.55.3 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Improved
