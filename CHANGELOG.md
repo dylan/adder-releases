@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.55.5 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Fewer memory trips**: Some frame handlers use fewer bytes and cycles by keeping a value in the processor after two branches join.
+
 ## Language v0.55.4 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Improved
