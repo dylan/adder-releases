@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.26 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Smaller assembly blocks**: A named number you use in an `asm` block, such as `lda #ink`, no longer takes a byte of its own, and a block that ends in a `jmp` or `rts` skips its unreachable exit byte.
+
 ## Language v0.53.25 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
