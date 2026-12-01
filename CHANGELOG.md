@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.29 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Faster repeated copies**: Generated loops can skip a larger alignment gap when it lowers the program's cycle bound within the same memory budget.
+
 ## Language v0.53.26 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
