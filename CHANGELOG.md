@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.56.0 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Added
+
+- **See what fills a frame**: Run `adder costs game.adder --explain-frame` to see the source paths and shared work that set the frame bound.
+
 ## Language v0.55.6 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Improved
