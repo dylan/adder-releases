@@ -2,6 +2,18 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.55.3 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Quicker start, smaller files**: Programs with text pages and other zero-page state begin a little sooner and some files are a few bytes smaller, because start-up no longer clears values it sets again straight away.
+
+## Language v0.55.2 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Steadier text speed**: Text drawing no longer slows down when other code changes size and moves the character table across a memory page. Some text programs get smaller, and a few draw each frame faster for a few more bytes.
+
 ## Language v0.55.1 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Improved
