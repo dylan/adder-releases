@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.24 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Quicker start for programs that print text**: A program that prints to the screen now clears and prepares its text in one pass, so Hello World starts about a quarter faster and its file is 32 bytes smaller.
+
 ## Language v0.53.23 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
