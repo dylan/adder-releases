@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.55.6 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Improved
+
+- **Quicker page start**: Programs that flip between two text pages set them up a few cycles sooner, and some files are a few bytes smaller.
+
 ## Language v0.55.5 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Improved
