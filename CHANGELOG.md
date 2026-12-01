@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.53.23 · Lab & Guide v0.26.12 (2026-11-30)
+
+### Improved
+
+- **Lighter RUN/STOP check**: Every program spends less time each frame watching for RUN/STOP, and most programs are a few bytes smaller.
+
 ## Language v0.53.22 · Lab & Guide v0.26.12 (2026-11-30)
 
 ### Improved
