@@ -2,6 +2,18 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.62.0 · Lab & Guide v0.28.1 (2026-12-02)
+
+### Added
+
+- **Long calculations in a sum**: In `work`, a helper can take several frames before its result is used in an addition or subtraction, as in `scan(input) + 1`.
+
+## Language v0.60.0 · Lab & Guide v0.27.0 (2026-12-02)
+
+### Added
+
+- **Logbook**: A new Learn Adder example, just before Crew console: a 20-line text editor that splits, joins, cuts and pastes lines and saves pages to disk.
+
 ## Language v0.60.0 · Lab & Guide v0.26.13 (2026-12-02)
 
 ### Improved
