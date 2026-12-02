@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.59.4 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Improved
+
+- **Faster manual work**: Fixed jobs whose only use is finish can deliver a proved answer directly. Short, fixed resume loops can trade file bytes for faster updates.
+
 ## Language v0.59.3 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Improved
