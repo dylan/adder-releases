@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.57.1 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Improved
+
+- **Faster partial pages**: Showing some rows of one page from a list of `Char` pages, such as `System.screen.text[0..<20] <- pages[i][0..<20]`, now takes about a third of the time and a sixth of the code.
+
 ## Language v0.57.0 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Added
