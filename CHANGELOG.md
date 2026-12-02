@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.59.2 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Improved
+
+- **Smaller changing helpers**: A resultless helper called once with known changing arguments can update those values as efficiently as writing out the assignments.
+
 ## Language v0.59.1 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Improved
