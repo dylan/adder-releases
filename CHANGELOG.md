@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.59.1 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Improved
+
+- **Smaller sprite helpers**: A helper that passes coordinates directly into a sprite and fills in fixed fields can be as small and fast as writing the sprite binding out by hand.
+
 ## Language v0.59.0 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Added
