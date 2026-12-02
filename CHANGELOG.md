@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.59.0 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Added
+
+- **Disk loads beside your own screen**: A program that shows its own list of text or colors and also loads or saves on the disk drive now compiles. The list is copied to the screen instead of shown in place, and the cost report says why.
+
+
 ## Language v0.58.0 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Added
