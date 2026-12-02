@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.63.0 · Lab & Guide v0.29.0 (2026-12-02)
+
+### Added
+
+- **RUN/STOP as a key**: A program that reads `.run_stop` or `System.keyboard.run_stop` now gets RUN/STOP like any other key, so an editor can cancel a prompt with it; hold RUN/STOP and press RESTORE to end such a program.
+- **RUN/STOP in the Guide**: The keyboard reference explains how RUN/STOP ends a program and how to keep it as a key.
+
 ## Language v0.62.0 · Lab & Guide v0.28.1 (2026-12-02)
 
 ### Added
