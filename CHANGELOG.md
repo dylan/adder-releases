@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.59.3 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Improved
+
+- **Faster named actions**: Calling an action with one known target avoids copying a dispatch tag, while keeping the same argument checks and effects.
+
 ## Language v0.59.2 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Improved
