@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.57.2 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Improved
+
+- **Smaller screen-code grids**: Converting a whole grid of `Char` with `ScreenCode(...)` while the font can change now takes about a ninth of the code and half the time.
+
 ## Language v0.57.1 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Improved
