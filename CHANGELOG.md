@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.58.0 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Added
+
+- **Check assembly cycle allowances**: Adder catches an allowance that is too short for the assembly and shows the proved minimum in `adder costs --explain-frame`.
+
 ## Language v0.57.2 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Improved
