@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.57.0 · Lab & Guide v0.26.12 (2026-12-01)
+
+### Added
+
+- **Choose between whole screens**: Bind the screen to an `if` or `match` over pages, such as `if ready then decks[i] else notice end`, and the program switches pages in a few cycles instead of running out of memory. Pages must be `ScreenCode`; whole screens of `Char` are still refused, with advice on converting them.
+
 ## Language v0.56.0 · Lab & Guide v0.26.12 (2026-12-01)
 
 ### Added
