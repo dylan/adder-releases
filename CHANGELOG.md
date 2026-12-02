@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.60.0 · Lab & Guide v0.26.13 (2026-12-02)
+
+### Improved
+
+- **Clearer assembly timing**: Adder uses its own count when it can and adds a note in the editor and cost report. If a block still needs a `cycles(...)` allowance and the compiler can show it is too low, the note asks you to raise it.
+
 ## Language v0.59.5 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Improved
