@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.59.5 · Lab & Guide v0.26.12 (2026-12-02)
+
+### Improved
+
+- **Quicker start with built-in fonts**: A program that shows a built-in font now keeps its screen beside the character set the machine already has, so it no longer copies 4 KB of fonts at start-up and is about 90 bytes smaller.
+
 ## Language v0.59.4 · Lab & Guide v0.26.12 (2026-12-02)
 
 ### Improved
