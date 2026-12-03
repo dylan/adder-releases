@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.69.1 · Lab & Guide v0.29.11 (2026-12-03)
+
+### Fixed
+
+- **Clearer include message from diagnose**: Checking one file that uses `include` with `diagnose` now points at the include line and suggests checking the project, instead of reporting errors about the missing declarations.
+
 ## Language v0.69.0 · Lab & Guide v0.29.10 (2026-12-03)
 
 ### Changed (breaking)
