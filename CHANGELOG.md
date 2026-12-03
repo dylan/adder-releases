@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.66.0 · Lab & Guide v0.29.3 (2026-12-02)
+
+### Added
+
+- **Set flags by case**: Read `flags[.poisoned]` or assign `true` or `false` to switch that case.
+
 ## Language v0.65.0 · Lab & Guide v0.29.2 (2026-12-02)
 
 ### Added
