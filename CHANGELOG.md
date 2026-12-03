@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.67.1 · Lab & Guide v0.29.6 (2026-12-03)
+
+### Fixed
+
+- **Keys beside a joystick**: Key reads reject joystick interference through another held key; conflicting keys read as released until the shared lines are free.
+- **Keyboard guidance**: The Guide explains conflicting controls, and the cost report shows its keyboard advice once per program.
+
 ## Language v0.67.0 · Lab & Guide v0.29.5 (2026-12-02)
 
 ### Added
