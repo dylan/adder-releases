@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.64.1 · Lab & Guide v0.29.1 (2026-12-02)
+
+### Fixed
+
+- **Timers beside ROM letters**: A canvas program with a `System.clock.interrupt` routine now keeps running that routine when it also uses a letter from a built-in font.
+
 ## Language v0.64.0 · Lab & Guide v0.29.1 (2026-12-02)
 
 ### Added
