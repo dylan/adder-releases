@@ -2,6 +2,29 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.70.0 · Lab & Guide v0.29.12 (2026-12-03)
+
+### Changed (breaking)
+
+- **Filter fixed lists**: Filtering `[n of T]` changes its result from `[n of T?]` → `[up to n of T]`, closing the gaps between kept items.
+- **Filter optional places**: Filtering `[n of T?]` changes its result from `[n of T?]` → `[up to n of T]`; use map returning `nil` to keep the original places.
+- **Compact filter chains**: Compact filters can make programs smaller, but filtering more than eight items or two-byte numbers can take longer than before. Use map returning `nil` when places should stay fixed.
+- **Optional Pool data**: `Pool of (n of T?)` → `Pool of (n of Item)` with `struct Item(value: T?)`; a Pool uses `nil` to mean an empty place.
+
+### Added
+
+- **Calculate over Pool and Ring items**: Use `for`, `map`, `sum`, `min`, `max`, `reduce`, `find` and `contains` over a Pool's items, or a Ring's from oldest to newest.
+- **Read collection state**: Use `capacity`, `is_empty` and `is_full` where they fit, including Queue readings and `is_empty` on Flags.
+- **Read String ends**: `first(text)` and `last(text)` give an optional character, including for empty Strings.
+- **Fill optional places**: `values.add(item)` also accepts numbers, characters and Boolean values, returning a place or `nil` when full.
+
+### Fixed
+
+- **Faster list calculations**: Mapping and filtering growable lists can take less time and space.
+- **Use every Pool place**: Pools with more than 129 places now add, walk, update, search and clear every item.
+- **Pick a Pool from a list**: `pools[i]` keeps reading the same Pool even if `i` changes partway through a call, and searches work inside conditions.
+- **Keep the values you add**: Ring and Pool keep optional fields, negative numbers and fractions as you wrote them, and Ring keeps optional items too.
+
 ## Language v0.69.1 · Lab & Guide v0.29.11 (2026-12-03)
 
 ### Fixed
