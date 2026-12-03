@@ -2,6 +2,19 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.68.0 · Lab & Guide v0.29.9 (2026-12-03)
+
+### Changed (breaking)
+
+- **Pipe steps**: `xs :> f()` → `xs |> f()`.
+- **Read rising edges**: `b.rising()` → `b.rising`.
+- **Read falling edges**: `b.falling()` → `b.falling`.
+- **Check empty text**: `s.is_empty()` → `s.is_empty`.
+- **Label count domains**: `e.count(0...255)` → `e.count(in: 0...255)`.
+- **Label cycle domains**: `e.cycle(Color)` → `e.cycle(in: Color)`.
+- **Join computed lists**: `append(xs, ys)` → `xs ++ ys`; function results work on either side too.
+- **Clearer append guidance**: Adding one item points to `xs.append(item)`; the Guide explains each replacement.
+
 ## Language v0.67.6 · Lab & Guide v0.29.8 (2026-12-02)
 
 ### Fixed
