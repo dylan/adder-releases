@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.64.0 · Lab & Guide v0.29.1 (2026-12-02)
+
+### Added
+
+- **Compare whole structs**: Use `==` or `!=` on two values of the same named struct when every field can be compared.
+
 ## Language v0.63.0 · Lab & Guide v0.29.0 (2026-12-02)
 
 ### Added
