@@ -2,6 +2,28 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.69.0 · Lab & Guide v0.29.10 (2026-12-03)
+
+### Changed (breaking)
+
+- **List length**: `count(xs)` → `length(xs)` counts present items, including `false`.
+- **Pool length**: `pool.count` → `pool.length`.
+- **Queue length**: `queue.count()` → `queue.length`.
+- **Add to a Pool**: `pool.spawn(item)` → `pool.add(item)` still returns `false` when full.
+- **Append to a Queue**: `queue.add(item)` → `queue.append(item)` still drops a full queue's new item and fires `dropped`.
+- **Append to a Ring**: `ring.push(item)` → `ring.append(item)` still overwrites the oldest item.
+- **First Ring item**: `ring.oldest` → `ring.first`.
+- **Last Ring item**: `ring.newest` → `ring.last`.
+- **Select a Ring item**: `ring.sample(i)` → `ring[i]`, with zero selecting the newest item.
+- **Select a Wave item**: `wave.entry_at(i)` → `wave[i]`.
+- **Find a Pool item**: `pool.first(where: test)` → `find(pool, test)` returns the first matching live item.
+- **Find list endpoints**: `first(xs)` and `last(xs)` now skip empty places on optional-slot lists; write `xs[0]` for the first place.
+
+### Fixed
+
+- **Select a collection**: Adding to a Pool or appending to and reading a Ring selected from a list now works without a compiler crash.
+- **Collection spelling help**: Retired collection names point to their replacements, and automatic fixes preserve the surrounding expression.
+
 ## Language v0.68.0 · Lab & Guide v0.29.9 (2026-12-03)
 
 ### Changed (breaking)
