@@ -2,6 +2,24 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.67.0 · Lab & Guide v0.29.5 (2026-12-02)
+
+### Added
+
+- **Pipe String and growable list calculations**: Use `name |> trim() |> length` or call `length(trim(name))` directly; Pools and Rings keep their member readings.
+- **String search (breaking)**: Search with `s.index_of(pattern)` or `index_of(s, pattern)`, replacing the String member `find`; list `find` still returns the first item passing a test.
+
+### Fixed
+
+- **Clearer call errors**: A list search on a String points to `index_of`, and changes written as free calls or pipes point to member calls such as `xs.pop()` and `name.append("!")`.
+- **Call your own fields**: A callable struct field named `index_of` keeps working alongside String search.
+
+## Language v0.66.0 · Lab & Guide v0.29.4 (2026-12-02)
+
+### Fixed
+
+- **Clearer Guide examples**: Comments, sample messages and cost figures in the Guide now match what the compiler does.
+
 ## Language v0.66.0 · Lab & Guide v0.29.3 (2026-12-02)
 
 ### Added
