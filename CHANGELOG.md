@@ -2,6 +2,38 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.67.6 · Lab & Guide v0.29.8 (2026-12-02)
+
+### Fixed
+
+- **Wave values must be constant**: Breaking change: `Wave(entries: [n, 29])` now fails to compile when `n` is a `var`, since it silently produced zeroes before. Make `n` a `const`, or use an ordinary list for changing data.
+- **Wave value guidance**: The diagnostics reference explains which value changes and how to keep a Wave fixed.
+
+## Language v0.67.5 · Lab & Guide v0.29.7 (2026-12-02)
+
+### Fixed
+
+- **Waves need their values**: Breaking change: `Wave()` and `Wave(entries: 17)` now fail to compile because they silently produced zeroes. Supply the complete list, such as `Wave(entries: [17, 29])`.
+
+## Language v0.67.4 · Lab & Guide v0.29.7 (2026-12-02)
+
+### Fixed
+
+- **Reliable long histories**: Rings with more than 128 slots now return the correct newest and sampled values as their history wraps.
+
+## Language v0.67.3 · Lab & Guide v0.29.7 (2026-12-02)
+
+### Fixed
+
+- **Larger wave tables**: Waves with more than 256 entries now return the right record when you select an index above 255.
+
+## Language v0.67.2 · Lab & Guide v0.29.7 (2026-12-02)
+
+### Fixed
+
+- **Checked wave reads**: Reading past the end of a Wave now stops the program instead of returning unrelated data. Indexes the compiler can prove are in range cost nothing extra.
+- **Wave lookup in the Guide**: The reference now shows the supported `entry_at(index)` spelling and explains its index bounds.
+
 ## Language v0.67.1 · Lab & Guide v0.29.6 (2026-12-03)
 
 ### Fixed
