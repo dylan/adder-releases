@@ -2,6 +2,14 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.70.3 · Lab & Guide v0.29.14 (2026-12-04)
+
+### Fixed
+
+- **Disk programs start reliably**: Programs such as Load status now show their screen and explain missing files when started from BASIC or the Lab.
+- **No more frozen disk programs**: If the drive can't report its status, loads and saves now return a failure instead of waiting for a key.
+- **Keep your saved files**: Save bindings wait for the first value change before writing, including when the program starts.
+
 ## Language v0.70.2 · Lab & Guide v0.29.14 (2026-12-03)
 
 ### Fixed
