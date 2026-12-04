@@ -2,6 +2,14 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.70.1 · Lab & Guide v0.29.13 (2026-12-03)
+
+### Fixed
+
+- **Safer RUN/STOP**: Joystick, paddle and mouse programs check for interference before quitting, adding about 20–35 cycles to their worst-case frame; a program at its exact frame limit may now be refused. Programs that read only keys, or nothing, keep their usual check and cost.
+- **Empty text checks**: `starts_with("")` and `ends_with("")` no longer cause a compiler error in some programs.
+- **Assembly at frame boundaries**: Assembly blocks can end at a frame boundary.
+
 ## Language v0.70.0 · Lab & Guide v0.29.12 (2026-12-03)
 
 ### Changed (breaking)
