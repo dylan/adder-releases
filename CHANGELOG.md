@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.70.2 · Lab & Guide v0.29.14 (2026-12-03)
+
+### Fixed
+
+- **Faster list building**: Filters and loops that build a list run faster and stay compact; mark a handler `fast` to spend more space for more speed.
+- **Smaller short pipelines**: A short `filter` pipeline takes less space, for a few more cycles at startup.
+- **Checked list reads**: A guard such as `if length(items) > 0 then` lets its matching `items[0]` read skip a second check, making programs smaller.
+- **Safe builder helpers**: Helpers that fill a list while choosing their input keep the usual full-list check.
+- **Changes through helpers**: The interpreter keeps list and String changes made through a `mut` parameter, matching compiled programs.
+
 ## Language v0.70.1 · Lab & Guide v0.29.13 (2026-12-03)
 
 ### Fixed
