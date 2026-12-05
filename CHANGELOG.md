@@ -2,6 +2,28 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.71.2 · Lab & Guide v0.31.0 (2026-12-05)
+
+### Fixed
+
+- **Draw a history with map**: Mapped drawings of a history now work when the callback reads fields such as `p.x`, with multicolor outlines, and with the member and pipe forms of `map` and `zip_with`.
+- **Choose drawing maps with if**: Select mapped drawing lists in an `if` expression without compiler errors.
+- **Catch misaligned outlines**: Multicolor outlines now refuse x coordinates that can become odd through `mut` helpers or REU fetches and swaps.
+
+## Language v0.71.1 · Lab & Guide v0.31.0 (2026-12-05)
+
+### Added
+
+- **A clearer example list**: Follow Learn and Classics first, and turn on benchmarks and probes when you want to explore further.
+- **More things to build**: Try Signal log, Wave defense, Alarm clock, Fire flash and Deep scroll (which needs 256 KiB of expansion RAM), or validate crew details in Call sign.
+- **The finished tutorial game**: Jupiter Lander in Classics is the Quickstart's exact final program.
+
+### Improved
+
+- **Clearer Snake food**: Snake duel uses nil when there is no food to collect.
+- **Smaller Load status**: The signal game saves its best run with less code.
+- **Visible startup progress**: Deep scroll tells you when it is building its starfield.
+
 ## Language v0.71.1 · Lab & Guide v0.30.1 (2026-12-04)
 
 ### Fixed
