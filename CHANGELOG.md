@@ -2,6 +2,79 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.71.1 · Lab & Guide v0.30.1 (2026-12-04)
+
+### Fixed
+
+- **Consistent examples**: The Guide, starter projects and Lab samples use calls for one calculation and pipes for chains.
+- **Useful suggestions**: Text and rounding errors offer examples you can use, including when your program has a function with the same name.
+- **Clear calculation hovers**: Hover a calculation to see its value first and the same inputs as signature help.
+- **Quick String checks**: Empty and full checks on stored text use the same small calculation as a length test.
+- **Reliable nil tests**: The interpreter runs a calculation once when comparing its result with `nil`, matching the machine.
+- **Smaller examples**: The Adder splash, Snake Duel, Load status and Wireframe are smaller and do less work each frame.
+
+## Language v0.71.0 · Lab & Guide v0.30.0 (2026-12-04)
+
+### Added
+
+- **Calculation styles**: Use `map(xs, scale)`, `xs.map(scale)` or `xs |> map(scale)` for the same result and cost.
+- **Text chains**: Place and style text with a pipe chain such as `Text("Hi") |> at(row: 0, col: 0) |> width(20)`.
+- **Readings in bounds**: Use `0..<length(line)` for a live loop or `Number<0..<length(values)>` for a fixed bound, with the same rules and cost as member readings.
+- **List sums as readings**: Write `scores.sum`, `sum(scores)` or `scores |> sum` for the total of a list.
+- **Running totals in calls and pipes**: `sum(speed)` and `speed |> sum()` keep a running total, just like `speed.sum()`.
+
+### Changed (breaking)
+
+- **Cooldown reading**: `cd.ready` → `is_ready(cd)`.
+- **Pool tests**: `sparks.any(where: low)` → `sparks |> map(low) |> any`. A test that can fail runs on every live item before `any` starts.
+- **Inverted drawings**: `points.outline().inverted` → `points |> outline() |> inverted()`.
+- **Rising events**: `b.rising` → `rising(b)`.
+- **Falling events**: `b.falling` → `falling(b)`.
+- **Trimming in pipes**: `value |> trim` → `value |> trim()`.
+- **Trimming starts in pipes**: `value |> trim_start` → `value |> trim_start()`.
+- **Trimming ends in pipes**: `value |> trim_end` → `value |> trim_end()`.
+- **List sums in pipes**: `scores |> sum()` → `scores |> sum`.
+- **Reversing in pipes**: `value |> reverse` → `value |> reverse()`.
+- **Flattening in pipes**: `value |> flatten` → `value |> flatten()`.
+- **Absolute values in pipes**: `value |> abs` → `value |> abs()`.
+- **Previous values in pipes**: `value |> previous` → `value |> previous()`.
+- **Latest event values**: `signal.latest()` → `latest(signal)`.
+- **Labels in calls**: `index_of(value: name, "W")` → `index_of(name, "W")`; the value you work on comes first, without a label.
+- **Lists in calls**: `map(values: xs, transform: f)` → `map(xs, transform: f)`; other inputs keep their labels.
+- **Length in pipes**: `xs |> length()` → `xs |> length`.
+- **First items in pipes**: `xs |> first()` → `xs |> first`.
+- **Last items in pipes**: `xs |> last()` → `xs |> last`.
+- **Minimums in pipes**: `xs |> min()` → `xs |> min`.
+- **Maximums in pipes**: `xs |> max()` → `xs |> max`.
+- **Empty checks in pipes**: `xs |> is_empty()` → `xs |> is_empty`.
+- **Full checks in pipes**: `xs |> is_full()` → `xs |> is_full`.
+- **Capacity in pipes**: `xs |> capacity()` → `xs |> capacity`.
+- **Any tests in pipes**: `xs |> any()` → `xs |> any`.
+- **All tests in pipes**: `xs |> all()` → `xs |> all`.
+- **First matching places in pipes**: `xs |> first_index()` → `xs |> first_index`.
+- **Last matching places in pipes**: `xs |> last_index()` → `xs |> last_index`.
+- **Clamp ranges**: `n.clamp(0...9)` → `clamp(n, in: 0...9)`; the range has the same label in calls and pipes.
+- **Wrapping ranges**: `n.wrap(0...9)` → `wrap(n, in: 0...9)`; the range has the same label in calls and pipes.
+- **Unused calculations**: `n |> add(2)` on a line of its own → `n = add(n, 2)` when the function only works out a value.
+
+### Fixed
+
+- **Name errors**: Unknown words give ordinary name errors, the compiler points out values that hide a calculation name, and your own functions keep their meaning in calls and pipes.
+- **Reliable call choices**: Generic functions and function values keep their meaning in pipes, and declaring a function later cannot change an earlier calculation.
+- **Actions in calculations**: `do(value, perform)` and `value |> do(perform)` keep the same code and cost; some calculated lists can take more space and work than before.
+- **Actions with calculated text**: `do(trim(name), show)` now runs its action instead of silently skipping it.
+- **Smaller pipe calculations**: Unsigned absolute values, String searches after trimming and calls to your own functions take the same small code in a pipe as in a direct call.
+- **Stored function hints**: Hover over a stored function in a pipe to see its inputs and answer.
+- **Clear calculation hints**: Messages show the right parentheses, labels and item-test form for your value.
+- **Smaller collection pipes**: `map` and `filter` pipes can take less space and update faster; startup can take a few more cycles.
+- **Queue readings**: A Queue's length and capacity stay read-only, and your own functions with the same name keep working in calls and pipes.
+- **Pool snapshots**: A Pool calculation keeps its items even when a callback changes the Pool.
+- **Earlier values in pipes**: `|> previous()` and `|> sampled()` remember the same values as direct calls. Correct sampling can take a little more space and time than before.
+- **Rectangle hit tests**: Stored and literal rectangles agree at negative coordinates, wide boxes and empty edges, and keep their arguments' original values when a later argument changes them.
+- **Consistent reading costs**: Ring ends and empty/full checks keep the same small code in calls, pipes and members, including inside handlers.
+- **Consistent calculation costs**: Calls, members and pipes keep the same cost for sprite lists, color cadences and list reductions.
+- **Smaller rounded calculations**: Rounding a grouped calculation, such as `floor(x * 256)`, can take less space and work.
+
 ## Language v0.70.3 · Lab & Guide v0.29.14 (2026-12-04)
 
 ### Fixed
