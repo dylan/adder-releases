@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.74.1 · Lab & Guide v0.31.8 (2026-12-06)
+
+### Improved
+
+- **Smaller fixed messages**: Fixed text in `print` and `println` can share one printer across different line lengths, so repeated messages can cost little more than their text.
+
 ## Language v0.74.0 · Lab & Guide v0.31.7 (2026-12-06)
 
 ### Changed (breaking)
