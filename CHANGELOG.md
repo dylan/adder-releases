@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.73.7 · Lab & Guide v0.31.6 (2026-12-06)
+
+### Improved
+
+- **Lighter raster interrupts**: Programs with raster interrupts can spend less time on setup each frame, and groups of interrupts can run faster.
+
+### Changed
+
+- **Earlier raster handlers**: In a program with several raster interrupts or color bands, handlers can now start about 10 cycles earlier on their line when every row is at picture row 204 or earlier, so hand-timed assembly may need its delay adjusted.
+
 ## Language v0.73.6 · Lab & Guide v0.31.5 (2026-12-06)
 
 ### Improved
