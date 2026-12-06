@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.73.0 · Lab & Guide v0.31.2 (2026-12-05)
+
+### Added
+
+- **Name part of a list in assembly**: `asm writes(screens[1 - front])` says your assembly changed only the hidden screen, so Adder shows it without copying.
+
 ## Language v0.72.0 · Lab & Guide v0.31.1 (2026-12-05)
 
 ### Changed (breaking)
