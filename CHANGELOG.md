@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.73.8 · Lab & Guide v0.31.6 (2026-12-06)
+
+### Improved
+
+- **Cheaper paddle stop check**: Programs that read a paddle, and no joystick, keyboard or mouse, spend one fewer cycle each frame on the RUN/STOP check, with no extra space.
+
 ## Language v0.73.7 · Lab & Guide v0.31.6 (2026-12-06)
 
 ### Improved
