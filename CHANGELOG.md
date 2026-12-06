@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.74.0 · Lab & Guide v0.31.7 (2026-12-06)
+
+### Changed (breaking)
+
+- **Hidden sprites start sooner**: A fixed sprite with `shown: false` is set once before interrupts and `when start`, saving frame work in programs with interrupt routines, assembly or mapped memory. If assembly or an interrupt switches that sprite on before the first frame, it now stays on until that code switches it off, instead of being hidden again by the binding on the first frame.
+
+### Fixed
+
+- **Hidden sprite positions**: Assembly and mapped memory see the correct picture position of a hidden sprite, including when assembly switches it on.
+
 ## Language v0.73.8 · Lab & Guide v0.31.6 (2026-12-06)
 
 ### Improved
