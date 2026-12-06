@@ -2,6 +2,18 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.72.0 · Lab & Guide v0.31.1 (2026-12-05)
+
+### Changed (breaking)
+
+- **Minimum and maximum read lists**: Write `Number.min(a, b)` → `min([a, b])` and `Number.max(a, b)` → `max([a, b])`, with the same compiled code for a pair of numbers.
+- **Minimum and maximum in pipes**: Write `a |> Number.min(b)` → `[a, b] |> min` and `a |> Number.max(b)` → `[a, b] |> max`.
+
+### Improved
+
+- **Faster mixed-size lists**: `min` and `max` can take less time when a list mixes number sizes; the eight-item minimum's upper bound falls from 346 to 273 cycles, with a few more bytes in exchange for that speed.
+- **Current number examples**: The Guide, example programs and editor help use list minimums and maximums.
+
 ## Language v0.71.2 · Lab & Guide v0.31.0 (2026-12-05)
 
 ### Fixed
