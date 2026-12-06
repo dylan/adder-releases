@@ -2,6 +2,22 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.73.2 · Lab & Guide v0.31.4 (2026-12-06)
+
+### Improved
+
+- **Leaner startup**: Leading `when start` assignments to numbers, colors or flags can leave no frame checks in programs without key, timer or change events, clock readings or assembly.
+
+### Fixed
+
+- **Keep cost explanations**: The Lab and CLI keep `fast` explanations on handler lines that need no code.
+
+## Language v0.73.1 · Lab & Guide v0.31.3 (2026-12-05)
+
+### Fixed
+
+- **See startup progress**: The Lab shows a program's own screen after about a second of startup with its display on, so Deep scroll can show its starfield-building message after you turn on RAM expansion.
+
 ## Language v0.73.1 · Lab & Guide v0.31.2 (2026-12-05)
 
 ### Improved
