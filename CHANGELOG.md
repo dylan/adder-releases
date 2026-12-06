@@ -2,6 +2,17 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.73.6 · Lab & Guide v0.31.5 (2026-12-06)
+
+### Improved
+
+- **Hidden sprites cost less**: A fixed sprite with `shown: false` adds no frame work in programs without interrupt routines, mapped memory, or assembly that reaches hardware or memory outside the program. With the default shape, it also takes no extra space.
+- **Fixed settings beside assembly**: Fixed colors and pictures are set once when the program starts, even with assembly that uses only private program values, leaving more spare time in programs without interrupt routines.
+
+### Fixed
+
+- **Match a known value**: A `const` can use a `match` on a fixed value whether an optional is present or absent, without a false changing-input error.
+
 ## Language v0.73.5 · Lab & Guide v0.31.5 (2026-12-06)
 
 ### Improved
