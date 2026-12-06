@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.75.0 · Lab & Guide v0.32.0 (2026-12-06)
+
+### Added
+
+- **Keep a game running**: Set `"stop_key": false` in `project.json` so RUN/STOP and RUN/STOP+RESTORE no longer end your program; you can still read the key, and each frame skips the stop check.
+
+### Changed (breaking)
+
+- **Catch misspelled project settings**: Extra top-level names in `project.json` now stop compilation instead of being ignored; use only `entry`, `stop_key`, `assets`, `companionFiles` or `diskFiles`.
+
 ## Language v0.74.1 · Lab & Guide v0.31.8 (2026-12-06)
 
 ### Improved
