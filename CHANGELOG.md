@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.73.5 · Lab & Guide v0.31.5 (2026-12-06)
+
+### Improved
+
+- **Padding on its own line**: Cost reports, the Lab and VS Code leave alignment gaps and the jumps over them out of source and runtime byte counts and list them separately.
+
 ## Language v0.73.2 · Lab & Guide v0.31.4 (2026-12-06)
 
 ### Improved
