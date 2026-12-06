@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.73.1 · Lab & Guide v0.31.2 (2026-12-05)
+
+### Improved
+
+- **Faster REU transfers**: Use `if reu.capacity_kib >= N` or `guard reu.capacity_kib >= N` with tight bank and offset ranges to speed up REU transfers; a 20-byte store example's frame bound falls from 479 to 345 cycles.
+
 ## Language v0.73.0 · Lab & Guide v0.31.2 (2026-12-05)
 
 ### Added
