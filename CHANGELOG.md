@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.77.0 · Lab & Guide v0.34.0 (2026-12-07)
+
+### Improved
+
+- **Use PNG art directly**: `Picture(file:)` converts colors outside the palette and crowded cells to the nearest colors that fit, with a note describing what changed.
+
 ## Language v0.76.2 · Lab & Guide v0.33.2 (2026-12-07)
 
 ### Improved
