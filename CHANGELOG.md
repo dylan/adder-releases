@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.76.1 · Lab & Guide v0.33.1 (2026-12-07)
+
+### Improved
+
+- **Smaller startup assembly**: Assembly used only at startup can share memory with buffers filled later when Adder can prove its reads, writes and addresses are safe.
+
 ## Language v0.76.0 · Lab & Guide v0.33.0 (2026-12-07)
 
 ### Added
