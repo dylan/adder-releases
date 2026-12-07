@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.77.1 · Lab & Guide v0.34.1 (2026-12-07)
+
+### Fixed
+
+- **Correct sprite collisions**: Fixed canvas pictures keep ordinary drawing when a program reads `hit_background`, so early collision checks show the right sprites.
+
 ## Language v0.77.0 · Lab & Guide v0.34.0 (2026-12-07)
 
 ### Improved
