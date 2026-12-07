@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.76.2 · Lab & Guide v0.33.2 (2026-12-07)
+
+### Improved
+
+- **Smaller still pictures**: A full-screen canvas picture that never changes can now be stored packed and drawn once at startup, so it takes much less memory and no drawing time in later frames. Startup can take a little longer while it unpacks.
+
 ## Language v0.76.1 · Lab & Guide v0.33.1 (2026-12-07)
 
 ### Improved
