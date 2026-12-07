@@ -2,6 +2,20 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.76.0 · Lab & Guide v0.33.0 (2026-12-07)
+
+### Added
+
+- **Build cartridges from code**: Pass `cartridge: "easyflash"` or `"magic-desk"` to `compile`, then give its `startupRestore` to `packageProgram`. `adder costs` and `cost-diff` accept `--cartridge` too.
+
+### Improved
+
+- **Title screens use less RAM**: Code and text used only in `when start` can share memory with screens or buffers filled later, when the whole program gets smaller. Startup takes a little longer while that memory is restored.
+
+### Fixed
+
+- **Complete startup comparisons**: Cost comparisons include work done only on the first RUN and in `when start`.
+
 ## Language v0.75.0 · Lab & Guide v0.32.0 (2026-12-06)
 
 ### Added
