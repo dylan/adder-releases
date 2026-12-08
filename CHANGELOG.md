@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.78.0 · Lab & Guide v0.35.0 (2026-12-08)
+
+### Changed (breaking)
+
+- **Keep interrupt returns safe**: Variables placed with `at` over an interrupt vector or RESTORE handler that Adder sets in your program are now refused, including one-byte values and words that cross into them. Place the variable elsewhere, or use it in a program where Adder does not keep those bytes.
+
 ## Language v0.77.3 · Lab & Guide v0.34.2 (2026-12-08)
 
 ### Fixed
