@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.77.2 · Lab & Guide v0.34.2 (2026-12-07)
+
+### Improved
+
+- **Smaller pictures in cases**: A fixed full-screen canvas can take less memory inside a case or beside unrelated assembly, interrupts and expansion transfers, with no drawing work in later frames. Startup can take longer while it unpacks, and a returning case restores its colors.
+
 ## Language v0.77.1 · Lab & Guide v0.34.1 (2026-12-07)
 
 ### Fixed
