@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.77.3 · Lab & Guide v0.34.2 (2026-12-08)
+
+### Fixed
+
+- **Assembly beside a canvas**: Stores to available memory near `$FF40` now compile in canvas programs without an internal error.
+- **Clear placement errors**: A value that crosses into the interrupt vectors in a canvas program now gets a placement error instead of an internal error.
+
 ## Language v0.77.2 · Lab & Guide v0.34.2 (2026-12-07)
 
 ### Improved
