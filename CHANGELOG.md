@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.2 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Fixed
+
+- **Build record maps from files**: Mapping a fixed list of records with a captured value now builds from a file or project.
+
 ## Language v0.80.1 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Fixed
