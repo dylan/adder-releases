@@ -2,6 +2,18 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.0 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Changed (breaking)
+
+- **Choose what travels**: Disks, cartridges and playable links carry generated art plus the files you list in `extra_files` in `project.json`, so unrelated files stay behind and cost reports count only what ships. A program with no `project.json` carries no data files; add one to list what it needs.
+- **List files once**: Replace the automatic folder sweep, `companionFiles` or `diskFiles` with `extra_files`; the command line, Lab and editor all use that list, including files whose names you build while the program runs.
+- **Catch forgotten files**: If your program loads a file by a quoted name and that file is in the project but not in `extra_files`, the disk or cartridge build stops and tells you what to add. Plain `.prg` builds still work.
+
+### Fixed
+
+- **Single files on cartridges**: A single program outside a project no longer takes along every file in its folder, so it builds as a cartridge instead of being refused.
+
 ## Language v0.79.0 · Lab & Guide v0.35.1 (2026-12-08)
 
 ### Improved
