@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.5 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Fixed
+
+- **Reliable Ring and Pool copies**: Copying a whole Ring or Pool now keeps its items and leaves each copy independent. Some copies could previously change data or fail to compile. Copying a one-place Ring or Pool of large items now makes a smaller program but takes longer; mark the handler `fast` for the old speed.
+
 ## Language v0.80.4 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Fixed
