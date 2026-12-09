@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.4 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Fixed
+
+- **Screen choices build from files**: A program that switches between ScreenCode pages in place now builds from a file or project instead of failing with a false memory error.
+
 ## Language v0.80.3 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Fixed
