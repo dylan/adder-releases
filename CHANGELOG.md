@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.6 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Fixed
+
+- **Smaller sprite projects**: Programs that place sprites now leave out unused values and helpers from included files.
+
 ## Language v0.80.5 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Fixed
