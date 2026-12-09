@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.1 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Fixed
+
+- **Loop over lists of structs**: Lists of structs at some sizes, such as 256 items, now compile when you loop over them or read their items.
+
 ## Language v0.80.0 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Changed (breaking)
