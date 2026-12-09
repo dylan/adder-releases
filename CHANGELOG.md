@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.3 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Fixed
+
+- **Reliable list edits**: Removing or inserting an item in a list of structs now keeps the other items and their order. These edits could previously leave wrong data.
+
 ## Language v0.80.2 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Fixed
