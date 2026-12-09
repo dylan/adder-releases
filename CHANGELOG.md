@@ -2,6 +2,19 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.79.0 · Lab & Guide v0.35.1 (2026-12-08)
+
+### Improved
+
+- **Smaller title pictures**: Other cases can borrow a canvas picture's memory while the picture stays packed, with the picture restored on every return and no added frame work; unpacking at startup can take longer.
+- **Borrow picture memory in other cases**: A list placed with `at` over a canvas picture's memory is allowed when only cases that never show the picture use it.
+- **More room for other settings**: A match that only changes sound, the border or sprites skips display setup, so some programs that exceeded the frame limit now compile.
+
+### Fixed
+
+- **Pictures stay up beside other matches**: A match that only changes the border or another setting no longer replaces a picture shown by a different match.
+- **Hires titles come back intact**: Picture memory changed between visits is restored when a hires title returns. When its own case writes into picture memory, a write cannot be bounded, or restoring would not fit, Adder draws the picture again instead, which can leave the title blank for a few frames.
+
 ## Language v0.78.0 · Lab & Guide v0.35.0 (2026-12-08)
 
 ### Changed (breaking)
