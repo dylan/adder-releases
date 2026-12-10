@@ -2,6 +2,20 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.12 · Lab & Guide v0.36.1 (2026-12-10)
+
+### Fixed
+
+- **Helpers keep their own values**: A helper's own names no longer read or change a value in the function that called it when the names match.
+
+- **Slow starts keep going**: The Lab, the VS Code emulator and the Adder splash keep waiting on a slow or busy computer and carry on when you return to a background tab.
+
+## Language v0.80.11 · Lab & Guide v0.36.1 (2026-12-10)
+
+### Fixed
+
+- **Slow starts keep going**: The Lab, the VS Code emulator and the Adder splash keep waiting on a slow or busy computer and carry on when you return to a background tab.
+
 ## Language v0.80.11 · Lab & Guide v0.36.0 (2026-12-10)
 
 ### Improved
