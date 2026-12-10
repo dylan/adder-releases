@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.7 · Lab & Guide v0.36.0 (2026-12-09)
+
+### Fixed
+
+- **Rings and Pools in records keep the right values**: Reading and changing their items now keeps the right values and leaves neighboring records alone. Array fields inside Pool items also keep the right values when you change them. Very large programs that use a Ring or Pool inside records can need more memory than before, and programs that only fit with wrong answers may now be refused for memory.
+
 ## Language v0.80.6 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Fixed
