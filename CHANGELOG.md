@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.8 · Lab & Guide v0.36.0 (2026-12-10)
+
+### Fixed
+
+- **Helpers give the right positions**: Numbers that build-time helpers read from records, or put into records, now match the rest of the program when those numbers also place sprites and the helper is used with one record type. In earlier releases, a picture, a sprite or a stored number could be 24 off. The reported picture fault through a drawing helper affected every earlier release.
+
+- **Sprite positions cost only what you use**: Unused top-level declarations in included files no longer change how sprite positions are stored, saving space and frame work in affected programs.
+
+- **Smaller projects with assembly**: Unused values from included files no longer take space just because their names match an instruction.
+
 ## Language v0.80.7 · Lab & Guide v0.36.0 (2026-12-09)
 
 ### Fixed
