@@ -2,6 +2,28 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.11 · Lab & Guide v0.36.0 (2026-12-10)
+
+### Improved
+
+- **Smaller running totals**: Two-byte running totals that stop at zero can take less space and less frame work.
+
+## Language v0.80.10 · Lab & Guide v0.36.0 (2026-12-10)
+
+### Fixed
+
+- **Read Rings and Pools through helpers**: Reading a Ring or Pool through a `mut` parameter now builds without stopping the compiler.
+
+- **Helpers use the right record**: Reading or changing a list, Ring or Pool through a `mut` parameter now uses the record you passed, including records in lists and inside other records, and leaves its neighbors alone.
+
+- **Change either byte of a number**: Writing `.lo` or `.hi` through a `mut` parameter now builds and changes the number you passed, including numbers held in records and lists.
+
+## Language v0.80.9 · Lab & Guide v0.36.0 (2026-12-10)
+
+### Fixed
+
+- **Smaller programs**: The compiler can now choose a smaller program that uses a little more stored data while keeping total memory use the same or lower.
+
 ## Language v0.80.8 · Lab & Guide v0.36.0 (2026-12-10)
 
 ### Fixed
