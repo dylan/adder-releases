@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.80.13 · Lab & Guide v0.36.1 (2026-12-10)
+
+### Fixed
+
+- **Pass functions through helpers**: Programs that pass functions through helpers now build, including functions with copied local values and values held in optionals or fixed lists.
+
+### Improved
+
+- **Smaller function calls**: Passing a function through helpers with a call now costs the same as the matching pipe.
+
 ## Language v0.80.12 · Lab & Guide v0.36.1 (2026-12-10)
 
 ### Fixed
