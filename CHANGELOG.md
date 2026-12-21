@@ -2,26 +2,28 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.81.1 · Lab & Guide v0.38.0 (2026-12-21)
+
+### Fixed
+
+- **Fractional multiply and divide**: Dividing by a small fraction now gives the right answer, and out-of-range results stop before they are used. Some programs get slightly larger, and a few divisions by a number that can reach zero now need a narrower range or an `if` guard.
+
 ## Language v0.81.0 · Lab & Guide v0.38.0 (2026-12-21)
+
+### Added
+
+- **Recursive enums**: An enum case can hold another value of the same enum, like `fork(left: Route, right: Route)`, with repeated branches stored once and the same match cost at any depth. Build values before the program runs for constants, variables, `match`, fieldless `==` checks and plain functions; they cannot go inside lists, other types, callbacks, `work` or files, and graphs that loop back belong in an indexed list.
+- **Language laws page**: Visit adder.run/laws.html to see Adder's checked guarantees, with examples, counterexamples and what each proof covers. Model proofs come with a public bundle you can run yourself; compiler proofs are checked by the maintainers.
+
+### Improved
+
+- **Example picker previews**: The Lab example picker now shows recorded previews, groups Learn Adder into five chapters and lets you search by controls as well as title. Benchmarks and probes list only documented examples.
+- **Controls and Guide links**: Learn Adder and Classics examples now show their controls and a link to the matching Guide section beside the C64 screen. Sound-only examples also note when audio is muted.
+- **Updated learning examples**: Seven learning examples now show live status rows and clearer on-screen prompts, and Load status is now Signal lock. Star chart joins Learn Adder as a working recursive-enum example.
 
 ### Fixed
 
 - **Logbook keeps going after many mode switches**: Switching modes more than 255 times no longer stops the program.
-
-### Improved
-
-- **Guide links and controls on examples**: Each example in **Learn Adder** and **Classics** now shows its controls when interactive, classic attribution when applicable, and a direct **Read in Guide** link beside the C64 screen, with an audio-only note when sound is off.
-- **Live example previews and clearer chapters**: **Load example…** now shows recorded previews, searches controls and names together, organizes Learn Adder into five chapters, and keeps **Show benchmarks and probes** focused on documented showcases.
-- **Clearer learning examples**: **Compiled math**, **Sensor desk**, **Call sign**, **Alarm clock**, **Engine room**, **Bay crossing**, and **Signal lock** (formerly **Load status**) now show clearer headings, live status rows, and interactive prompts.
-
-## Language v0.81.0 · Lab & Guide v0.37.0 (2026-12-19)
-
-### Added
-
-- **Recursive enums**: An enum case can hold more of the same enum, so a route with `fork(left: Route, right: Route)` needs no numbered children. Build the values before the program runs, then match one layer at a time; matching takes the same work however deep the route goes, and repeated parts are stored once. Try **Star chart** in the Lab to explore a shared branching route.
-- **Where recursive enums can go**: Use them in constants, variables, bindings, `match` results and plain function parameters and results. Lists, optionals, structs, other enums, callbacks, `work`, queues, disk files and library interfaces refuse them, and a graph that loops back belongs in an indexed list.
-- **Test for a fieldless case**: `current == .stop` works on a recursive enum value. To look at the fields of two values, use `match`.
-- **Language laws on the site**: The adder.run site now lists what Adder guarantees, where each guarantee stops, an example and a counterexample, and whether you can recheck the proof yourself or only the maintainers can.
 
 ## Language v0.80.13 · Lab & Guide v0.36.1 (2026-12-10)
 
