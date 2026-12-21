@@ -2,6 +2,27 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.81.0 · Lab & Guide v0.38.0 (2026-12-21)
+
+### Fixed
+
+- **Logbook keeps going after many mode switches**: Switching modes more than 255 times no longer stops the program.
+
+### Improved
+
+- **Guide links and controls on examples**: Each example in **Learn Adder** and **Classics** now shows its controls when interactive, classic attribution when applicable, and a direct **Read in Guide** link beside the C64 screen, with an audio-only note when sound is off.
+- **Live example previews and clearer chapters**: **Load example…** now shows recorded previews, searches controls and names together, organizes Learn Adder into five chapters, and keeps **Show benchmarks and probes** focused on documented showcases.
+- **Clearer learning examples**: **Compiled math**, **Sensor desk**, **Call sign**, **Alarm clock**, **Engine room**, **Bay crossing**, and **Signal lock** (formerly **Load status**) now show clearer headings, live status rows, and interactive prompts.
+
+## Language v0.81.0 · Lab & Guide v0.37.0 (2026-12-19)
+
+### Added
+
+- **Recursive enums**: An enum case can hold more of the same enum, so a route with `fork(left: Route, right: Route)` needs no numbered children. Build the values before the program runs, then match one layer at a time; matching takes the same work however deep the route goes, and repeated parts are stored once. Try **Star chart** in the Lab to explore a shared branching route.
+- **Where recursive enums can go**: Use them in constants, variables, bindings, `match` results and plain function parameters and results. Lists, optionals, structs, other enums, callbacks, `work`, queues, disk files and library interfaces refuse them, and a graph that loops back belongs in an indexed list.
+- **Test for a fieldless case**: `current == .stop` works on a recursive enum value. To look at the fields of two values, use `match`.
+- **Language laws on the site**: The adder.run site now lists what Adder guarantees, where each guarantee stops, an example and a counterexample, and whether you can recheck the proof yourself or only the maintainers can.
+
 ## Language v0.80.13 · Lab & Guide v0.36.1 (2026-12-10)
 
 ### Fixed
