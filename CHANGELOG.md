@@ -2,6 +2,24 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.81.2 · Lab & Guide v0.38.1 (2026-12-22)
+
+### Improved
+
+- **Smaller, faster fixed-range clamps**: Expressions like `clamp(x, in: 144...855) - 144` now compile directly with fewer bytes and cycles for non-negative whole numbers, keeping the same checks and results. Mixed-size, signed, fractional and changing-bound clamps keep their previous behavior.
+- **Checked clamp law**: The Language laws page at adder.run/laws.html now includes the clamp law and its standalone public proof bundle.
+
+## Language v0.81.1 · Lab & Guide v0.38.1 (2026-12-22)
+
+### Improved
+
+- **More in the cheat sheet**: New examples show how to use `bool` and `Flags` for yes-or-no choices, and how to add to a list that grows and take the last item back.
+- **Clearer Guide rules**: The Reference now explains when a nested `if` needs its own `end`, how to show a Pool's items as sprites, why a pipe sometimes needs a named step, and how items leave a Queue.
+
+### Fixed
+
+- **Scrollable world figures**: The Guide shows the example's current frame costs.
+
 ## Language v0.81.1 · Lab & Guide v0.38.0 (2026-12-21)
 
 ### Fixed
