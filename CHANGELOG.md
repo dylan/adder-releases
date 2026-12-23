@@ -2,6 +2,51 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.82.1 · Lab & Guide v0.39.0 (2026-12-23)
+
+### Fixed
+
+- **Damaged files caught on load**: Loading a saved file now returns `.damaged` when a number inside it falls outside its declared range, instead of handing your program a value it cannot expect.
+- **Lists of eight signed numbers**: A constant list such as `[-1, 0, -1, 0, 1, 0, 1, 0]` now compiles instead of stopping with an internal error.
+- **Sums in parentheses**: Number sums such as `(1000.0 + 127)` now compile with or without the parentheses.
+- **Consistent fractional products**: `(100 / 3) * Number<i16.8>(2.5)` now gives `83.328125` in both the interpreter and the compiled program.
+- **Interpreter matches the C64**: A `??` fallback now clamps and checks its range as the compiled program does, and `-(-1)` no longer stops the interpreter.
+- **Correct limits for large fractions**: The message for a number that is too large now gives the full range a fraction can hold.
+
+## Language v0.82.0 · Lab & Guide v0.39.0 (2026-12-23)
+
+### Added
+
+- **Indexed canvas lines (`lines(vertices, edges: pairs)`)**: Canvas line drawings can now connect shared points using a constant list of index pairs, keeping unique points once instead of repeating shared corners, raising the practical edge count within the 85-point canvas limit, and working with value-first, pipe, and member calls, `inverted()`, conditionals, and multicolor canvases.
+
+### Improved
+
+- **Smaller, faster Wireframe example**: The rotating prism example now stores 16 corners and 24 index pairs per pose, shrinking from 9,481 to 6,225 program bytes (10,096 to 6,512 bytes of resident memory) and cutting worst-case frame work from 5,122 to 1,693 PAL cycles while turning about 15% faster.
+
+## Language v0.81.6 · Lab & Guide v0.38.3 (2026-12-23)
+
+### Fixed
+
+- **Accurate sprite coordinates in helpers and cycles**: Reading a sprite's coordinate through a helper called on different record types now returns the position you wrote, and placing a sprite directly with `cycle(...)` now applies the screen offset in call, member and pipe forms alike.
+
+## Language v0.81.5 · Lab & Guide v0.38.3 (2026-12-23)
+
+### Improved
+
+- **Smaller drive programs**: Programs that only load, save, write or copy files now link only the drive routines and storage they use, shrinking drive-using programs by roughly 750 to 1,590 bytes with no behavior change.
+
+## Language v0.81.4 · Lab & Guide v0.38.3 (2026-12-23)
+
+### Fixed
+
+- **Wider numbers beside narrow fractions**: A number written next to a narrow fractional value—such as `260.0 + depth` or `depth + (if flag then 260.0 else 1.0 end)`—now widens cleanly instead of being refused, while numbers that already fit keep the exact same compiled code. The Reference also clarifies that direct fractional destinations check the written number before rounding.
+
+## Language v0.81.3 · Lab & Guide v0.38.2 (2026-12-23)
+
+### Improved
+
+- **Smaller, faster division and remainder**: General division and remainder now work at the narrowest byte width proven safe for their operands, shrinking programs that divide and leaving more room in each frame (for example, Scrollable world drops from 10,746 to 10,490 bytes and 14,677 to 12,226 PAL frame cycles). The Guide's cost figures reflect the new totals.
+
 ## Language v0.81.2 · Lab & Guide v0.38.1 (2026-12-22)
 
 ### Improved
