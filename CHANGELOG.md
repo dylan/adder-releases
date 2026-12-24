@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.83.1 · Lab & Guide v0.39.1 (2026-12-24)
+
+### Improved
+
+- **Smaller checked lists**: Checking every number in a long list now takes less space, so a 100-item fractional list copy drops from 7,181 to 1,552 bytes. Use `fast` when speed matters more than program size.
+
 ## Language v0.83.0 · Lab & Guide v0.39.1 (2026-12-24)
 
 ### Breaking
