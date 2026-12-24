@@ -2,6 +2,27 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.83.0 · Lab & Guide v0.39.1 (2026-12-24)
+
+### Breaking
+
+- **Whole division stays whole**: Dividing two whole numbers now always drops the remainder, even when the answer goes into a fraction, so `1 / 3` gives `0`. To keep the fraction, write `1.0 / 3.0` or convert one input, as in `Number<u8.8>(a) / b`. A note shows you when a dropped remainder goes straight into a fraction.
+- **More exact decimal remainders**: `5.5 % 0.3` now stays exact until the answer is stored, and gives `0.1015625` instead of `0.0859375`.
+
+### Improved
+
+- **Smaller, faster sums with zero**: Adding or subtracting zero now compiles to a plain copy where the answer and every check stay the same. Raster Flight shrinks from 10,616 to 10,360 bytes, and the upper bound on work per PAL frame falls by 334 cycles.
+- **Smaller picture and page programs**: Programs that place pictures on a canvas or show pages of text now leave out drawing code they never use, saving up to about 1,800 bytes. One that was slightly too big for memory may now fit. Sensor Desk drops from 7,900 to 7,700 bytes. A frame may take up to four cycles longer.
+- **Smaller list fills**: Filling a list with one changing value now checks its range once instead of once for every item. A 40-item fill can save about 1,000 bytes.
+
+### Fixed
+
+- **Divisions stored as fractions**: Negated divisions such as `-(a / b)`, and divisions inside an `if` choice, now give the right value on the C64 when they go into a fraction.
+- **Numbers in a fractional range**: A number outside a range such as `Number<0.0...9.0>` now stops the program when it goes into a start value, a binding, an optional value, a `??` fallback, a function input or a function result. Each of these used to let some through.
+- **Lists in narrower bindings**: A list bound to a smaller range, as in `near: [3 of Number<0...9>] <- distances`, now has each number checked. It used to stop on good numbers or fail to compile.
+- **Wrapping and clamping into fractions**: `+%`, `-%`, `+|` and `-|` on two whole numbers now give the right answer when it goes into a fraction, as in `level = steps +| 1`.
+- **Fractions in stop messages**: When a fraction doesn't fit in a list that grows or in an enum field, the message now shows the right number.
+
 ## Language v0.82.1 · Lab & Guide v0.39.0 (2026-12-23)
 
 ### Fixed
