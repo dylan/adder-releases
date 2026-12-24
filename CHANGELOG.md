@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.0 · Lab & Guide v0.40.0 (2026-12-24)
+
+### Added
+
+- **Whole-picture canvases**: `System.screen.canvas(whole_picture: true)` draws each new high-resolution picture (`line`, `lines`, `outline`, and `circle`, including `if` choices and `inverted()`) off-screen and shows it complete in one frame flip, keeping `color`, `background`, hardware sprites, and `picture.shown` in step with the finished picture. The screen stays off until the first picture finishes with raster routines starting alongside it, and sprite-to-sprite collision checks require a free aligned bank for the second picture (programs without `whole_picture: true` stay unchanged).
+
 ## Language v0.83.1 · Lab & Guide v0.39.1 (2026-12-24)
 
 ### Improved
