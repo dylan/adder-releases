@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.5 · Lab & Guide v0.40.4 (2026-12-25)
+
+### Improved
+
+- **Faster reads**: Reading one item or a String’s length in a record you pick at run time can now skip copying the rest of the record.
+- **Smaller Pool programs**: Counting occupied slots now takes the same space as checking the Pool’s length, with no extra work when you change the Pool.
+
 ## Language v0.84.4 · Lab & Guide v0.40.3 (2026-12-25)
 
 ### Improved
