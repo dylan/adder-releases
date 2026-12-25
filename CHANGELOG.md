@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.7 · Lab & Guide v0.40.6 (2026-12-25)
+
+### Improved
+
+- **Faster totals**: When you edit a few items in a fixed list, Adder can update a sum, count, `any` or `all` with each edit. The cost report shows which edits do that work.
+
 ## Language v0.84.6 · Lab & Guide v0.40.5 (2026-12-25)
 
 ### Improved
