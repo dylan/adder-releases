@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.4 · Lab & Guide v0.40.3 (2026-12-25)
+
+### Improved
+
+- **Faster division and remainders**: Dividing a two-byte unsigned whole number by a constant such as ten or taking its remainder can now take fewer cycles without making your program larger.
+
 ## Language v0.84.3 · Lab & Guide v0.40.2 (2026-12-24)
 
 ### Improved
