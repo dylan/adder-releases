@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.1 · Lab & Guide v0.40.0 (2026-12-24)
+
+### Fixed
+
+- **Choose a record once**: When a function picks a record, Adder now checks the length and reads or changes the list in that same record.
+
 ## Language v0.84.0 · Lab & Guide v0.40.0 (2026-12-24)
 
 ### Added
