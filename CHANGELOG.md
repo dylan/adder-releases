@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.6 · Lab & Guide v0.40.5 (2026-12-25)
+
+### Improved
+
+- **Smaller list calculations**: Adding up a fixed list or finding a match can take much less space. Finding the largest or smallest value can take more cycles, and `fast` keeps the quicker form.
+
 ## Language v0.84.5 · Lab & Guide v0.40.4 (2026-12-25)
 
 ### Improved
