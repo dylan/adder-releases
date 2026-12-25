@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.2 · Lab & Guide v0.40.1 (2026-12-24)
+
+### Improved
+
+- **Faster small calculations**: Adder can look up answers for an input with up to 256 possible values, and the cost report shows how much space the table takes.
+
 ## Language v0.84.1 · Lab & Guide v0.40.0 (2026-12-24)
 
 ### Fixed
