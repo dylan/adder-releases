@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.3 · Lab & Guide v0.40.2 (2026-12-24)
+
+### Improved
+
+- **Smaller screen updates**: Mapping rows of numbers to screen codes or colors now takes less space and works out each cell just once per update. Redrawing a full screen can still take longer than one frame.
+
 ## Language v0.84.2 · Lab & Guide v0.40.1 (2026-12-24)
 
 ### Improved
