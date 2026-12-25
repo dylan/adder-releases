@@ -6,44 +6,44 @@ Updates to the Adder language, Lab and Guide.
 
 ### Improved
 
-- **Smaller list calculations**: Adding up a fixed list or finding a match can take much less space. Finding the largest or smallest value can take more cycles, and `fast` keeps the quicker form.
+- **Smaller fixed-list loops**: `sum`, `min`, `max`, `any`, `all`, `first_index` and `last_index` on long fixed lists now run in a compact loop instead of repeating code for every item. `min` and `max` can take more cycles that way, so Adder still picks the faster version when a frame gets tight, or you can mark code `fast` for speed and `small` to stay compact.
 
 ## Language v0.84.5 · Lab & Guide v0.40.4 (2026-12-25)
 
 ### Improved
 
-- **Faster reads**: Reading one item or a String’s length in a record you pick at run time can now skip copying the rest of the record.
-- **Smaller Pool programs**: Counting occupied slots now takes the same space as checking the Pool’s length, with no extra work when you change the Pool.
+- **Faster reads from records in lists**: Reading one item or checking the length of a list or `String` inside a chosen record, like `boxes[i].items[0]` or `length(boxes[i].name)`, now reads it directly instead of copying the rest of the list or text.
+- **Much smaller Pool slot counts**: Counting occupied slots with `length(pool.slots)` now takes the same small code as `length(pool)`, without slowing down Pool updates.
 
 ## Language v0.84.4 · Lab & Guide v0.40.3 (2026-12-25)
 
 ### Improved
 
-- **Faster division and remainders**: Dividing a two-byte unsigned whole number by a constant such as ten or taking its remainder can now take fewer cycles without making your program larger.
+- **Faster division by fixed numbers**: Dividing a non-negative 16-bit whole number by a fixed number, like `score / 10` or `score % 10` on a `Number<u16>`, can now take far fewer cycles without making your program larger. Mark code `fast` to spend extra bytes for an even faster version.
 
 ## Language v0.84.3 · Lab & Guide v0.40.2 (2026-12-24)
 
 ### Improved
 
-- **Smaller screen updates**: Mapping rows of numbers to screen codes or colors now takes less space and works out each cell just once per update. Redrawing a full screen can still take longer than one frame.
+- **Smaller, faster grid screen updates**: Using nested `map` over rows and cells to update `System.screen.text` or `System.screen.color` now runs in a compact loop that computes each cell once instead of rebuilding rows repeatedly. Updating all 25 rows at once can still take more than one frame.
 
 ## Language v0.84.2 · Lab & Guide v0.40.1 (2026-12-24)
 
 ### Improved
 
-- **Faster small calculations**: Adder can look up answers for an input with up to 256 possible values, and the cost report shows how much space the table takes.
+- **Automatic lookup tables**: When a calculation depends on one small input with up to 256 possible values, Adder can precompute the answers into a lookup table while building your program. Ordinary code uses a table only when it keeps your program smaller (use `fast` to spend extra bytes for speed), and the cost report shows the table size.
 
 ## Language v0.84.1 · Lab & Guide v0.40.0 (2026-12-24)
 
 ### Fixed
 
-- **Choose a record once**: When a function picks a record, Adder now checks the length and reads or changes the list in that same record.
+- **Consistent record lookups**: When a function chooses a record, like `boxes[pick()].items[0]`, Adder now calls that function once instead of running it again for the bounds check, so the check and the read or update always use the same record.
 
 ## Language v0.84.0 · Lab & Guide v0.40.0 (2026-12-24)
 
 ### Added
 
-- **Whole-picture canvases**: `System.screen.canvas(whole_picture: true)` draws each new high-resolution picture (`line`, `lines`, `outline`, and `circle`, including `if` choices and `inverted()`) off-screen and shows it complete in one frame flip, keeping `color`, `background`, hardware sprites, and `picture.shown` in step with the finished picture. The screen stays off until the first picture finishes with raster routines starting alongside it, and sprite-to-sprite collision checks require a free aligned bank for the second picture (programs without `whole_picture: true` stay unchanged).
+- **Flicker-free whole-picture canvases**: Pass `whole_picture: true` to `System.screen.canvas(...)` to draw each new picture off-screen and flip it in all at once, keeping colors, sprites and `picture.shown` in step. The screen stays blank until the first picture is ready, and programs that check sprite-to-sprite collisions need extra free video memory for the second picture.
 
 ## Language v0.83.1 · Lab & Guide v0.39.1 (2026-12-24)
 
