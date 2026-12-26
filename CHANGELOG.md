@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.84.8 · Lab & Guide v0.40.7 (2026-12-25)
+
+### Improved
+
+- **Faster board updates**: When you edit a few items in a fixed list, Adder can update just those results or screen cells. This can take extra memory and setup time.
+- **Draw a mirror pattern**: Try Mirror board in Learn Adder to draw four matching trails with a joystick and erase them with fire.
+
 ## Language v0.84.7 · Lab & Guide v0.40.6 (2026-12-25)
 
 ### Improved
