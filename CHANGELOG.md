@@ -2,6 +2,31 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.0 · Lab & Guide v0.40.7 (2026-12-27)
+
+### Breaking
+
+- **A list that can be nil takes a whole list**: With `row: [2 of Number<u8>]?` and `spare: Number<u8>?`, `row = spare` is now refused, because one value that may be missing isn't a list. Unwrap it and write every item instead, as in `if v = spare then row = [v, v] end`.
+
+### Improved
+
+- **Smarter branch range tracking**: Saving a comparison in a `const` (like `const visible = x < 38`) or reading a read-only struct field inside an `if` now keeps its range proof inside the branch, skipping unnecessary checks. Undercrypt shrinks from 32,760 to 31,264 bytes.
+
+### Fixed
+
+- **Checked slice and growable-list copies**: Copying into a slice, copying a growable list or binding a growable list to a smaller number range now checks every live item before writing anything, stopping on the first value that does not fit and leaving the old items and length intact.
+- **Exact ranges for mutable arguments**: Passing a value, list or struct field with a smaller number range to a `mut` parameter expecting a wider range is now refused while compiling, so a helper cannot store an out-of-range number back into your variable. Matching ranges (like `Number<u8>` and `Number<0...255>`) and generic `mut` helpers keep compiling.
+- **Fractional expressions keep enough room**: Intermediate sums and negations next to a smaller fraction, like `push + (far + push)` or `speed + -speed`, no longer stop early when the final answer fits. Real overflows at the destination still stop as expected.
+- **Accurate absolute values**: `abs` now works reliably on constant numbers (including rounded fractions like `abs(-0.05)`) and on the smallest signed values (`3.5 - abs(-128)`), across call, member and pipe styles.
+- **Written decimal lists in min and max**: Calls such as `min([0.05, 1.0])` and `max([0, 0.05])` now compile using their stored decimal steps, while declared variable ranges still check written numbers before rounding.
+- **Negated calculations and absolute values**: Expressions like `-(x + y)`, `-(if yes then a else -2.0 end)` and `-abs(c)` now compute the inner value before checking the negated result, and `abs` checks fractional destinations before storing.
+- **Bindings keep their declared type**: Reading a binding such as `x: Number<u8>? <- raw` or `b: [3 of Number<u16>] <- small` now always gives the right answer. Some reads used to give a wrong value or stop the compiler, for example with `??`, `if v = x` or a single item.
+- **Functions keep their declared types**: A function declared to return `Number<u16>?` or a list now returns exactly that, even when its last line gives a smaller number. One value passed or returned where a list is declared fills every item.
+- **One value for a whole list**: `sum`, `min` and searches such as `last_index` now give the right answer when one value fills the list, as in `b: [40 of Number<u8>] <- raw`.
+- **Interpreter matches the C64**: Storing wrapped or clamped list math such as `xs +% 1` in a list that can be `nil` no longer stops the interpreter.
+- **Fallbacks can hold a wider range**: A read such as `maybe ?? 255` can return either the present number or the wider fallback. Any wrapping or clamping inside the fallback still uses the optional's range. The place that stores the result checks its own range.
+- **Numbers are checked when they enter a place**: Start values, bindings, function arguments and results now stop on values outside their declared range. When you read a binding that calls a function, its arguments are checked even if the function never uses them.
+
 ## Language v0.84.8 · Lab & Guide v0.40.7 (2026-12-25)
 
 ### Improved
