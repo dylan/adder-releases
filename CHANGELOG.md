@@ -2,6 +2,18 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.1 · Lab & Guide v0.40.8 (2026-12-27)
+
+### Fixed
+
+- **Correct whole-number wrapping**: The wrap function now gives the right whole number when the program used to stop or the answer fell outside the chosen range. Some of those calculations can take more space or time to keep the full answer.
+
+## Language v0.85.0 · Lab & Guide v0.40.8 (2026-12-27)
+
+### Improved
+
+- **Clearer checks and costs**: The Guide explains when Adder checks numbers during play and how to read a shortened cycle figure.
+
 ## Language v0.85.0 · Lab & Guide v0.40.7 (2026-12-27)
 
 ### Breaking
