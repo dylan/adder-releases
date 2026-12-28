@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.3 · Lab & Guide v0.40.8 (2026-12-27)
+
+### Fixed
+
+- **Save a chosen key's state**: You can now save whether a key chosen during play is held in a variable, field or list element.
+
 ## Language v0.85.2 · Lab & Guide v0.40.8 (2026-12-27)
 
 ### Fixed
