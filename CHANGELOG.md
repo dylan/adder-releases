@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.4 · Lab & Guide v0.40.9 (2026-12-27)
+
+### Improved
+
+- **Count matches with less work**: When you only ask how many items pass a filter, Adder can sometimes skip making a separate list.
+
 ## Language v0.85.3 · Lab & Guide v0.40.8 (2026-12-27)
 
 ### Fixed
