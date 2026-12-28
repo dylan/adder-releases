@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.5 · Lab & Guide v0.40.9 (2026-12-28)
+
+### Fixed
+
+- **Correct division and remainders**: Adder now stops before storing an out-of-range answer and keeps the finished value when storing it in a wider number.
+
 ## Language v0.85.4 · Lab & Guide v0.40.9 (2026-12-27)
 
 ### Improved
