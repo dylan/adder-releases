@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.2 · Lab & Guide v0.40.8 (2026-12-27)
+
+### Fixed
+
+- **Changes to local Rings and Pools**: The interpreter now updates the caller's local collection when a function appends to a Ring, adds to a Pool or clears a Pool through a `mut` parameter.
+
 ## Language v0.85.1 · Lab & Guide v0.40.8 (2026-12-27)
 
 ### Fixed
