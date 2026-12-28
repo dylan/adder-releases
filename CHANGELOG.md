@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.6 · Lab & Guide v0.40.9 (2026-12-28)
+
+### Fixed
+
+- **Keep a placed list item up to date**: An ordinary binding directly to a placed list item now restores its value by the end of the frame in which a handler's write reaches it.
+
 ## Language v0.85.5 · Lab & Guide v0.40.9 (2026-12-28)
 
 ### Fixed
