@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.12 · Lab & Guide v0.40.11 (2026-12-29)
+
+### Fixed
+
+- **Check text in the order you write it**: Placing text now checks the text before the row and column. If a check fails, you see the first error and the previous layout stays in place.
+- **Catch errors in text calculations**: Trimming or searching text now checks its inputs even when the answer is already known. A search also checks labeled arguments in the order you write them.
+
 ## Language v0.85.11 · Lab & Guide v0.40.10 (2026-12-29)
 
 ### Fixed
