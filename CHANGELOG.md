@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.7 · Lab & Guide v0.40.9 (2026-12-28)
+
+### Fixed
+
+- **Read updated list cells**: When a handler writes a number to a list cell in RAM, an ordinary output in the interpreter now reads that cell's current value in the same frame, directly or through a named window.
+
 ## Language v0.85.6 · Lab & Guide v0.40.9 (2026-12-28)
 
 ### Fixed
