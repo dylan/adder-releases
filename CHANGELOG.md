@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.9 · Lab & Guide v0.40.9 (2026-12-29)
+
+### Fixed
+
+- **Correct flags after zero arithmetic**: Assembly now sees the correct accumulator and flags when it reads the result of adding or subtracting zero.
+
 ## Language v0.85.8 · Lab & Guide v0.40.9 (2026-12-28)
 
 ### Fixed
