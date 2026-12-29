@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.11 · Lab & Guide v0.40.10 (2026-12-29)
+
+### Fixed
+
+- **Keep the same sample in an output**: Naming a sample in an output with no clock of its own keeps the reading from its event when all the inputs are available before handlers run.
+
 ## Language v0.85.10 · Lab & Guide v0.40.9 (2026-12-29)
 
 ### Improved
