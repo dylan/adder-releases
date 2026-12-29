@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.10 · Lab & Guide v0.40.9 (2026-12-29)
+
+### Improved
+
+- **Quicker whole-number wrapping**: Some wraps use fewer bytes and leave more time for the rest of the frame.
+
 ## Language v0.85.9 · Lab & Guide v0.40.9 (2026-12-29)
 
 ### Fixed
