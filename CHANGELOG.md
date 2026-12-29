@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.8 · Lab & Guide v0.40.9 (2026-12-28)
+
+### Fixed
+
+- **Read and update flags in RAM**: The interpreter now reads flags placed in RAM correctly and keeps the other flags in the byte when a handler sets or clears a flag in a placed list.
+
 ## Language v0.85.7 · Lab & Guide v0.40.9 (2026-12-28)
 
 ### Fixed
