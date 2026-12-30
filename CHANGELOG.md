@@ -2,6 +2,23 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.13 · Lab & Guide v0.41.1 (2026-12-30)
+
+### Fixed
+
+- **Record inputs run in written order**: Later inputs see changes made by earlier ones, even when an earlier input supplies a known size.
+- **Keep reading an unchanged list item**: After you check that an item is present, a call that changes only a different known slot leaves that check valid.
+
+## Language v0.85.12 · Lab & Guide v0.41.0 (2026-12-30)
+
+### Added
+
+- **Search and filter the full changelog**: The Changelog page now groups releases by month and minor series, searches change descriptions as well as versions, and filters by Breaking, Added, Changed, Improved or Fixed.
+
+### Improved
+
+- **A fresher Lab welcome and grouped release notes**: The Lab welcome screen now highlights current examples, the debugger, exports and Language laws, groups recent releases by minor series, and stays quiet on routine patch fixes for returning visitors.
+
 ## Language v0.85.12 · Lab & Guide v0.40.11 (2026-12-29)
 
 ### Fixed
@@ -291,8 +308,6 @@ Updates to the Adder language, Lab and Guide.
 
 - **Helpers keep their own values**: A helper's own names no longer read or change a value in the function that called it when the names match.
 
-- **Slow starts keep going**: The Lab, the VS Code emulator and the Adder splash keep waiting on a slow or busy computer and carry on when you return to a background tab.
-
 ## Language v0.80.11 · Lab & Guide v0.36.1 (2026-12-10)
 
 ### Fixed
@@ -310,26 +325,25 @@ Updates to the Adder language, Lab and Guide.
 ### Fixed
 
 - **Read Rings and Pools through helpers**: Reading a Ring or Pool through a `mut` parameter now builds without stopping the compiler.
-
 - **Helpers use the right record**: Reading or changing a list, Ring or Pool through a `mut` parameter now uses the record you passed, including records in lists and inside other records, and leaves its neighbors alone.
-
 - **Change either byte of a number**: Writing `.lo` or `.hi` through a `mut` parameter now builds and changes the number you passed, including numbers held in records and lists.
 
 ## Language v0.80.9 · Lab & Guide v0.36.0 (2026-12-10)
 
-### Fixed
+### Improved
 
 - **Smaller programs**: The compiler can now choose a smaller program that uses a little more stored data while keeping total memory use the same or lower.
 
 ## Language v0.80.8 · Lab & Guide v0.36.0 (2026-12-10)
 
+### Improved
+
+- **Smaller projects with assembly**: Unused values from included files no longer take space just because their names match an instruction.
+
 ### Fixed
 
 - **Helpers give the right positions**: Numbers that build-time helpers read from records, or put into records, now match the rest of the program when those numbers also place sprites and the helper is used with one record type. In earlier releases, a picture, a sprite or a stored number could be 24 off. The reported picture fault through a drawing helper affected every earlier release.
-
 - **Sprite positions cost only what you use**: Unused top-level declarations in included files no longer change how sprite positions are stored, saving space and frame work in affected programs.
-
-- **Smaller projects with assembly**: Unused values from included files no longer take space just because their names match an instruction.
 
 ## Language v0.80.7 · Lab & Guide v0.36.0 (2026-12-09)
 
@@ -339,7 +353,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.80.6 · Lab & Guide v0.36.0 (2026-12-09)
 
-### Fixed
+### Improved
 
 - **Smaller sprite projects**: Programs that place sprites now leave out unused values and helpers from included files.
 
@@ -375,7 +389,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.80.0 · Lab & Guide v0.36.0 (2026-12-09)
 
-### Changed (breaking)
+### Breaking
 
 - **Choose what travels**: Disks, cartridges and playable links carry generated art plus the files you list in `extra_files` in `project.json`, so unrelated files stay behind and cost reports count only what ships. A program with no `project.json` carries no data files; add one to list what it needs.
 - **List files once**: Replace the automatic folder sweep, `companionFiles` or `diskFiles` with `extra_files`; the command line, Lab and editor all use that list, including files whose names you build while the program runs.
@@ -400,7 +414,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.78.0 · Lab & Guide v0.35.0 (2026-12-08)
 
-### Changed (breaking)
+### Breaking
 
 - **Keep interrupt returns safe**: Variables placed with `at` over an interrupt vector or RESTORE handler that Adder sets in your program are now refused, including one-byte values and words that cross into them. Place the variable elsewhere, or use it in a program where Adder does not keep those bytes.
 
@@ -461,7 +475,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Keep a game running**: Set `"stop_key": false` in `project.json` so RUN/STOP and RUN/STOP+RESTORE no longer end your program; you can still read the key, and each frame skips the stop check.
 
-### Changed (breaking)
+### Breaking
 
 - **Catch misspelled project settings**: Extra top-level names in `project.json` now stop compilation instead of being ignored; use only `entry`, `stop_key`, `assets`, `companionFiles` or `diskFiles`.
 
@@ -473,7 +487,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.74.0 · Lab & Guide v0.31.7 (2026-12-06)
 
-### Changed (breaking)
+### Breaking
 
 - **Hidden sprites start sooner**: A fixed sprite with `shown: false` is set once before interrupts and `when start`, saving frame work in programs with interrupt routines, assembly or mapped memory. If assembly or an interrupt switches that sprite on before the first frame, it now stays on until that code switches it off, instead of being hidden again by the binding on the first frame.
 
@@ -544,7 +558,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.72.0 · Lab & Guide v0.31.1 (2026-12-05)
 
-### Changed (breaking)
+### Breaking
 
 - **Minimum and maximum read lists**: Write `Number.min(a, b)` → `min([a, b])` and `Number.max(a, b)` → `max([a, b])`, with the same compiled code for a pair of numbers.
 - **Minimum and maximum in pipes**: Write `a |> Number.min(b)` → `[a, b] |> min` and `a |> Number.max(b)` → `[a, b] |> max`.
@@ -578,6 +592,10 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.71.1 · Lab & Guide v0.30.1 (2026-12-04)
 
+### Improved
+
+- **Smaller examples**: The Adder splash, Snake Duel, Load status and Wireframe are smaller and do less work each frame.
+
 ### Fixed
 
 - **Consistent examples**: The Guide, starter projects and Lab samples use calls for one calculation and pipes for chains.
@@ -585,7 +603,6 @@ Updates to the Adder language, Lab and Guide.
 - **Clear calculation hovers**: Hover a calculation to see its value first and the same inputs as signature help.
 - **Quick String checks**: Empty and full checks on stored text use the same small calculation as a length test.
 - **Reliable nil tests**: The interpreter runs a calculation once when comparing its result with `nil`, matching the machine.
-- **Smaller examples**: The Adder splash, Snake Duel, Load status and Wireframe are smaller and do less work each frame.
 
 ## Language v0.71.0 · Lab & Guide v0.30.0 (2026-12-04)
 
@@ -597,7 +614,7 @@ Updates to the Adder language, Lab and Guide.
 - **List sums as readings**: Write `scores.sum`, `sum(scores)` or `scores |> sum` for the total of a list.
 - **Running totals in calls and pipes**: `sum(speed)` and `speed |> sum()` keep a running total, just like `speed.sum()`.
 
-### Changed (breaking)
+### Breaking
 
 - **Cooldown reading**: `cd.ready` → `is_ready(cd)`.
 - **Pool tests**: `sparks.any(where: low)` → `sparks |> map(low) |> any`. A test that can fail runs on every live item before `any` starts.
@@ -631,23 +648,26 @@ Updates to the Adder language, Lab and Guide.
 - **Wrapping ranges**: `n.wrap(0...9)` → `wrap(n, in: 0...9)`; the range has the same label in calls and pipes.
 - **Unused calculations**: `n |> add(2)` on a line of its own → `n = add(n, 2)` when the function only works out a value.
 
+### Improved
+
+- **Smaller pipe calculations**: Unsigned absolute values, String searches after trimming and calls to your own functions take the same small code in a pipe as in a direct call.
+- **Smaller collection pipes**: `map` and `filter` pipes can take less space and update faster; startup can take a few more cycles.
+- **Smaller rounded calculations**: Rounding a grouped calculation, such as `floor(x * 256)`, can take less space and work.
+
 ### Fixed
 
 - **Name errors**: Unknown words give ordinary name errors, the compiler points out values that hide a calculation name, and your own functions keep their meaning in calls and pipes.
 - **Reliable call choices**: Generic functions and function values keep their meaning in pipes, and declaring a function later cannot change an earlier calculation.
 - **Actions in calculations**: `do(value, perform)` and `value |> do(perform)` keep the same code and cost; some calculated lists can take more space and work than before.
 - **Actions with calculated text**: `do(trim(name), show)` now runs its action instead of silently skipping it.
-- **Smaller pipe calculations**: Unsigned absolute values, String searches after trimming and calls to your own functions take the same small code in a pipe as in a direct call.
 - **Stored function hints**: Hover over a stored function in a pipe to see its inputs and answer.
 - **Clear calculation hints**: Messages show the right parentheses, labels and item-test form for your value.
-- **Smaller collection pipes**: `map` and `filter` pipes can take less space and update faster; startup can take a few more cycles.
 - **Queue readings**: A Queue's length and capacity stay read-only, and your own functions with the same name keep working in calls and pipes.
 - **Pool snapshots**: A Pool calculation keeps its items even when a callback changes the Pool.
 - **Earlier values in pipes**: `|> previous()` and `|> sampled()` remember the same values as direct calls. Correct sampling can take a little more space and time than before.
 - **Rectangle hit tests**: Stored and literal rectangles agree at negative coordinates, wide boxes and empty edges, and keep their arguments' original values when a later argument changes them.
 - **Consistent reading costs**: Ring ends and empty/full checks keep the same small code in calls, pipes and members, including inside handlers.
 - **Consistent calculation costs**: Calls, members and pipes keep the same cost for sprite lists, color cadences and list reductions.
-- **Smaller rounded calculations**: Rounding a grouped calculation, such as `floor(x * 256)`, can take less space and work.
 
 ## Language v0.70.3 · Lab & Guide v0.29.14 (2026-12-04)
 
@@ -659,10 +679,13 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.70.2 · Lab & Guide v0.29.14 (2026-12-03)
 
-### Fixed
+### Improved
 
 - **Faster list building**: Filters and loops that build a list run faster and stay compact; mark a handler `fast` to spend more space for more speed.
 - **Smaller short pipelines**: A short `filter` pipeline takes less space, for a few more cycles at startup.
+
+### Fixed
+
 - **Checked list reads**: A guard such as `if length(items) > 0 then` lets its matching `items[0]` read skip a second check, making programs smaller.
 - **Safe builder helpers**: Helpers that fill a list while choosing their input keep the usual full-list check.
 - **Changes through helpers**: The interpreter keeps list and String changes made through a `mut` parameter, matching compiled programs.
@@ -677,7 +700,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.70.0 · Lab & Guide v0.29.12 (2026-12-03)
 
-### Changed (breaking)
+### Breaking
 
 - **Filter fixed lists**: Filtering `[n of T]` changes its result from `[n of T?]` → `[up to n of T]`, closing the gaps between kept items.
 - **Filter optional places**: Filtering `[n of T?]` changes its result from `[n of T?]` → `[up to n of T]`; use map returning `nil` to keep the original places.
@@ -691,9 +714,12 @@ Updates to the Adder language, Lab and Guide.
 - **Read String ends**: `first(text)` and `last(text)` give an optional character, including for empty Strings.
 - **Fill optional places**: `values.add(item)` also accepts numbers, characters and Boolean values, returning a place or `nil` when full.
 
-### Fixed
+### Improved
 
 - **Faster list calculations**: Mapping and filtering growable lists can take less time and space.
+
+### Fixed
+
 - **Use every Pool place**: Pools with more than 129 places now add, walk, update, search and clear every item.
 - **Pick a Pool from a list**: `pools[i]` keeps reading the same Pool even if `i` changes partway through a call, and searches work inside conditions.
 - **Keep the values you add**: Ring and Pool keep optional fields, negative numbers and fractions as you wrote them, and Ring keeps optional items too.
@@ -706,7 +732,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.69.0 · Lab & Guide v0.29.10 (2026-12-03)
 
-### Changed (breaking)
+### Breaking
 
 - **List length**: `count(xs)` → `length(xs)` counts present items, including `false`.
 - **Pool length**: `pool.count` → `pool.length`.
@@ -728,7 +754,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.68.0 · Lab & Guide v0.29.9 (2026-12-03)
 
-### Changed (breaking)
+### Breaking
 
 - **Pipe steps**: `xs :> f()` → `xs |> f()`.
 - **Read rising edges**: `b.rising()` → `b.rising`.
@@ -741,16 +767,19 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.67.6 · Lab & Guide v0.29.8 (2026-12-02)
 
+### Breaking
+
+- **Wave values must be constant**: `Wave(entries: [n, 29])` now fails to compile when `n` is a `var`, since it silently produced zeroes before. Make `n` a `const`, or use an ordinary list for changing data.
+
 ### Fixed
 
-- **Wave values must be constant**: Breaking change: `Wave(entries: [n, 29])` now fails to compile when `n` is a `var`, since it silently produced zeroes before. Make `n` a `const`, or use an ordinary list for changing data.
 - **Wave value guidance**: The diagnostics reference explains which value changes and how to keep a Wave fixed.
 
 ## Language v0.67.5 · Lab & Guide v0.29.7 (2026-12-02)
 
-### Fixed
+### Breaking
 
-- **Waves need their values**: Breaking change: `Wave()` and `Wave(entries: 17)` now fail to compile because they silently produced zeroes. Supply the complete list, such as `Wave(entries: [17, 29])`.
+- **Waves need their values**: `Wave()` and `Wave(entries: 17)` now fail to compile because they silently produced zeroes. Supply the complete list, such as `Wave(entries: [17, 29])`.
 
 ## Language v0.67.4 · Lab & Guide v0.29.7 (2026-12-02)
 
@@ -771,7 +800,7 @@ Updates to the Adder language, Lab and Guide.
 - **Checked wave reads**: Reading past the end of a Wave now stops the program instead of returning unrelated data. Indexes the compiler can prove are in range cost nothing extra.
 - **Wave lookup in the Guide**: The reference now shows the supported `entry_at(index)` spelling and explains its index bounds.
 
-## Language v0.67.1 · Lab & Guide v0.29.6 (2026-12-03)
+## Language v0.67.1 · Lab & Guide v0.29.6 (2026-12-02)
 
 ### Fixed
 
@@ -780,10 +809,13 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.67.0 · Lab & Guide v0.29.5 (2026-12-02)
 
+### Breaking
+
+- **String search**: Search with `s.index_of(pattern)` or `index_of(s, pattern)`, replacing the String member `find`; list `find` still returns the first item passing a test.
+
 ### Added
 
 - **Pipe String and growable list calculations**: Use `name |> trim() |> length` or call `length(trim(name))` directly; Pools and Rings keep their member readings.
-- **String search (breaking)**: Search with `s.index_of(pattern)` or `index_of(s, pattern)`, replacing the String member `find`; list `find` still returns the first item passing a test.
 
 ### Fixed
 
@@ -884,7 +916,6 @@ Updates to the Adder language, Lab and Guide.
 ### Added
 
 - **Disk loads beside your own screen**: A program that shows its own list of text or colors and also loads or saves on the disk drive now compiles. The list is copied to the screen instead of shown in place, and the cost report says why.
-
 
 ## Language v0.58.0 · Lab & Guide v0.26.12 (2026-12-02)
 
@@ -1087,7 +1118,7 @@ Updates to the Adder language, Lab and Guide.
 - **Faster sums over short lists**: A `for` loop that adds each item of a short list to a total now runs as the sum written out, when the total can't overflow.
 - **Faster small rings**: A `Ring` of up to eight small items that a program only pushes and samples now costs what shifting a list by hand does.
 
-## Language v0.53.0 · Lab & Guide v0.26.12 (2026-11-20)
+## Language v0.53.0 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Added
 
@@ -1097,13 +1128,13 @@ Updates to the Adder language, Lab and Guide.
 
 - **Load status**: The example saves its best score with a binding and shows the read and the save on their own lines.
 
-## Language v0.52.1 · Lab & Guide v0.26.12 (2026-11-20)
+## Language v0.52.1 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Improved
 
 - **Faster calls that pass a list**: A function called from several places no longer copies a list argument at every call when it is cheaper to read the list where it lies or hand it over by address.
 
-## Language v0.52.0 · Lab & Guide v0.26.12 (2026-11-20)
+## Language v0.52.0 · Lab & Guide v0.26.12 (2026-11-29)
 
 ### Added
 
@@ -1141,7 +1172,7 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.50.2 · Lab & Guide v0.26.12 (2026-11-20)
 
-### Fixed
+### Improved
 
 - **Lighter lists from data**: Mapping a constant list into a fixed list or sprite formation can now take the same space and frame work as writing out the results, while keeping checks and snapshots where needed.
 
@@ -1160,9 +1191,9 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.49.0 · Lab & Guide v0.26.11 (2026-11-19)
 
-### Changed
+### Breaking
 
-- **One row for the screen**: Breaking change: `interrupt(line:)` and `deadline(line:)` now use picture rows, matching sprites and color bands: row 0 is the top of the picture, and negative rows are in the upper border. Existing calls using chip raster lines need 51 subtracted from their `line:` argument; the examples and Guide already use picture rows.
+- **One row for the screen**: `interrupt(line:)` and `deadline(line:)` now use picture rows, matching sprites and color bands: row 0 is the top of the picture, and negative rows are in the upper border. Existing calls using chip raster lines need 51 subtracted from their `line:` argument; the examples and Guide already use picture rows.
 
 ## Language v0.48.4 · Lab & Guide v0.26.11 (2026-11-19)
 
@@ -1193,9 +1224,9 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.48.0 · Lab & Guide v0.26.11 (2026-11-18)
 
-### Changed
+### Breaking
 
-- **Catch counts that run out**: Breaking change: Adder refuses a count of a never-ending frame event or beat when nothing can restart it, and suggests `.cycle()` to wrap or `.countdown(from:)` to stay at an end.
+- **Catch counts that run out**: Adder refuses a count of a never-ending frame event or beat when nothing can restart it, and suggests `.cycle()` to wrap or `.countdown(from:)` to stay at an end.
 
 ### Fixed
 
@@ -1274,9 +1305,12 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.44.0 · Lab & Guide v0.26.11 (2026-11-12)
 
+### Breaking
+
+- **Progress needs `publish`**: Reading `answer.progress` from `work` that never says `publish value` is now refused, with a message showing where to add it. Before, it compiled and showed nothing.
+
 ### Changed
 
-- **Progress needs `publish`** (breaking): Reading `answer.progress` from `work` that never says `publish value` is now refused, with a message showing where to add it. Before, it compiled and showed nothing.
 - **Clearer help for a first `work`**: Writing `work name(...)` without a type now explains the `work Type.name(value: Type): Result` form and how to call it.
 
 ## Language v0.43.1 · Lab & Guide v0.26.11 (2026-11-12)
@@ -1317,15 +1351,15 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.42.0 · Lab & Guide v0.26.11 (2026-11-11)
 
-### Changed
+### Breaking
 
-- **Bound work always finishes** (breaking): When an input changes while a bound `work` job is running, the job now finishes first and then runs again with the newest values, and the binding keeps its last answer in the meantime. Before, the job restarted on every change, so an input that changed every frame meant no answer at all. To drop stale work, assign a new job in a handler.
+- **Bound work always finishes**: When an input changes while a bound `work` job is running, the job now finishes first and then runs again with the newest values, and the binding keeps its last answer in the meantime. Before, the job restarted on every change, so an input that changed every frame meant no answer at all. To drop stale work, assign a new job in a handler.
 
 ## Language v0.41.0 · Lab & Guide v0.26.11 (2026-11-11)
 
-### Changed
+### Breaking
 
-- **Clearer names for running a job by hand** (breaking): A job kept in a variable now uses `job.resume()` to do its next part and `job.finish()` to do everything that is left. These replace `job.step()` and `job.run()`.
+- **Clearer names for running a job by hand**: A job kept in a variable now uses `job.resume()` to do its next part and `job.finish()` to do everything that is left. These replace `job.step()` and `job.run()`.
 
 ## Language v0.40.3 · Lab & Guide v0.26.11 (2026-11-10)
 
@@ -1391,9 +1425,9 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.38.0 · Lab & Guide v0.26.10 (2026-11-08)
 
-### Changed
+### Breaking
 
-- **Share view helpers**: Use protocols to share helpers and scroll ordinary text beside a fixed 40-column HUD; this breaking change replaces the screen's fine-scroll offsets with whole-pixel camera coordinates.
+- **Share view helpers**: Use protocols to share helpers and scroll ordinary text beside a fixed 40-column HUD; this replaces the screen's fine-scroll offsets with whole-pixel camera coordinates.
 
 ## Language v0.37.0 · Lab & Guide v0.26.9 (2026-11-08)
 
@@ -1464,21 +1498,21 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.32.0 · Lab & Guide v0.26.4 (2026-11-08)
 
-### Changed
+### Breaking
 
-- **Fetch rows with a slice**: Fill several rows from the RAM expansion with `reu.fetch(into: mut back[13..<25], bank: 0, offset: 6656, stride: 512)`. **Breaking:** `reu.fetch_rows` is gone; pass a slice of rows to `reu.fetch` instead.
+- **Fetch rows with a slice**: Fill several rows from the RAM expansion with `reu.fetch(into: mut back[13..<25], bank: 0, offset: 6656, stride: 512)`. `reu.fetch_rows` is gone; pass a slice of rows to `reu.fetch` instead.
 
 ## Language v0.31.0 · Lab & Guide v0.26.3 (2026-11-08)
 
-### Changed
+### Breaking
 
-- **Multiply then divide naturally**: Write `a * b / c` and Adder keeps the exact product, so `30000 * 2 / 2` gives `30000` instead of overflowing. **Breaking:** `Number.mul_div` is gone; write `a * b / c` instead.
+- **Multiply then divide naturally**: Write `a * b / c` and Adder keeps the exact product, so `30000 * 2 / 2` gives `30000` instead of overflowing. `Number.mul_div` is gone; write `a * b / c` instead.
 
 ## Language v0.30.0 · Lab & Guide v0.26.2 (2026-11-08)
 
-### Changed
+### Breaking
 
-- **Clearer load errors**: A damaged file now fails with `.damaged`, and a file saved as a different type fails with `.wrong_type`. **Breaking:** code that matched `.device_error(code: 74)` for these should match the new names; `.device_error` now carries only errors the drive reports.
+- **Clearer load errors**: A damaged file now fails with `.damaged`, and a file saved as a different type fails with `.wrong_type`. Code that matched `.device_error(code: 74)` for these should match the new names; `.device_error` now carries only errors the drive reports.
 
 ## Language v0.29.2 · Lab & Guide v0.26.1 (2026-11-07)
 
@@ -1651,35 +1685,38 @@ Updates to the Adder language, Lab and Guide.
 
 ## Language v0.25.8 · Lab & Guide v0.22.1 (2026-11-03)
 
-### Fixed
+### Improved
 
 - **Faster picture builds**: Programs with layered pictures compile sooner, and the finished program and its checks stay the same.
 
 ## Language v0.25.7 · Lab & Guide v0.22.1 (2026-11-03)
 
-### Fixed
+### Improved
 
 - **Faster builds with loops**: Programs with loops compile sooner, and the finished program and its checks stay the same.
 
 ## Language v0.25.6 · Lab & Guide v0.22.1 (2026-11-02)
 
-### Fixed
+### Improved
 
 - **Faster picture builds**: Programs with layered pictures and page colors compile sooner, and the finished program and its checks stay the same.
 
 ## Language v0.25.5 · Lab & Guide v0.22.1 (2026-11-02)
 
-### Fixed
+### Improved
 
 - **Faster headless emulation**: Programs that pause picture updates use less computer time while the C64 hardware keeps running.
 
 ## Language v0.25.5 · Lab & Guide v0.22.0 (2026-11-02)
 
+### Improved
+
+- **Faster list fills**: Loops that fill a byte list with the same value can use less memory and leave more time in each frame.
+
 ### Fixed
 
 - **Remember lists in ops**: Calls to an `op` can remember each list item's previous value without a compiler error.
 - **Meet frame deadlines**: Programs can meet a handler's deadline by using larger, faster copies of long values.
-- **Faster list fills**: Loops that fill a byte list with the same value can use less memory and leave more time in each frame.
 - **Current calculations**: A loop that reads a calculation again after changing one of its inputs now gets the updated value.
 
 ## Language v0.25.4 · Lab & Guide v0.22.0 (2026-11-01)
@@ -1999,7 +2036,7 @@ Updates to the Adder language, Lab and Guide.
 - **Paused reload input**: Reloading while paused discards queued input so old key presses do not reach the next run.
 - **SID preview startup**: Tune previews now set up the memory layout and screen settings that their timing and interrupt checks need.
 
-## Lab & Guide v0.15.0 · Language v0.15.0 (2026-10-27)
+## Language v0.15.0 · Lab & Guide v0.15.0 (2026-10-27)
 
 ### Added
 
@@ -2020,7 +2057,7 @@ Updates to the Adder language, Lab and Guide.
 - **Debug-point editing**: Address errors identify the field to fix, and cancelling or removing a point keeps keyboard focus in the dialog.
 - **Saved project deletion**: Deleting a browser-saved project asks for confirmation before removing it.
 
-## Lab & Guide v0.14.0 · Language v0.14.0 (2026-10-26)
+## Language v0.14.0 · Lab & Guide v0.14.0 (2026-10-26)
 
 ### Added
 
@@ -2061,31 +2098,31 @@ Updates to the Adder language, Lab and Guide.
 
 - **Sums in value choices**: A `sum` inside an `if` keeps advancing on its own clock when another answer is selected.
 
-## Lab & Guide v0.12.4 · Language v0.12.0 (2026-10-26)
+## Language v0.12.0 · Lab & Guide v0.12.4 (2026-10-26)
 
 ### Fixed
 
 - **Undercrypt knight layers**: The knight's armor and plume now animate over the dungeon tile without an extra static figure underneath.
 
-## Lab & Guide v0.12.3 · Language v0.12.0 (2026-10-26)
+## Language v0.12.0 · Lab & Guide v0.12.3 (2026-10-26)
 
 ### Fixed
 
 - **Connected Undercrypt walls**: Dungeon walls now join cleanly at corners and passage entrances, without leftover floor strips crossing open corridors.
 
-## Lab & Guide v0.12.2 · Language v0.12.0 (2026-10-26)
+## Language v0.12.0 · Lab & Guide v0.12.2 (2026-10-26)
 
 ### Fixed
 
 - **Readable Undercrypt messages**: The Chronicle describes keys, gates and healing barrels in words, so dungeon tiles no longer interrupt its sentences.
 
-## Lab & Guide v0.12.1 · Language v0.12.0 (2026-10-25)
+## Language v0.12.0 · Lab & Guide v0.12.1 (2026-10-25)
 
 ### Fixed
 
 - **Input controls while scrolling**: Opening a device brings its panel into view, and the dock keeps the emulator toolbar usable as you scroll.
 
-## Lab & Guide v0.12.0 · Language v0.12.0 (2026-10-25)
+## Language v0.12.0 · Lab & Guide v0.12.0 (2026-10-25)
 
 ### Added
 
@@ -2093,13 +2130,13 @@ Updates to the Adder language, Lab and Guide.
 - **Direct controller connection**: If automatic detection misses your controller, use the browser’s device picker where WebHID is available. Supported controllers start capturing automatically and show the name the browser provides.
 - **Separate mouse capture**: Turn mouse input off without stopping keyboard or gamepad input, and choose touchpad mode separately on touch screens.
 
-## Lab & Guide v0.11.1 · Language v0.12.0 (2026-10-25)
+## Language v0.12.0 · Lab & Guide v0.11.1 (2026-10-25)
 
 ### Changed
 
 - **Less clutter around the C64**: The Lab and shared player leave out the gamepad status and general keyboard and loading instructions beneath the screen, bringing the controls closer to the picture.
 
-## Lab & Guide v0.11.0 · Language v0.12.0 (2026-10-25)
+## Language v0.12.0 · Lab & Guide v0.11.0 (2026-10-25)
 
 ### Added
 
@@ -2108,20 +2145,20 @@ Updates to the Adder language, Lab and Guide.
 - **Cursor keys in the emulator**: Turn on **Cursor keys** in the Lab or VS Code emulator to edit with your arrow keys; turn it off to steer joystick 2.
 - **Three-prompt form**: The Crew Registration example collects and echoes three answers with a visible caret, and the Comms log shows a flashing caret while you compose.
 
-## Lab & Guide v0.10.0 · Language v0.11.2 (2026-10-25)
+## Language v0.11.2 · Lab & Guide v0.10.0 (2026-10-25)
 
 ### Changed
 
 - **Thinner snakes in Snake duel**: Each snake is one cell wide on a roomier 32 by 20 board, and every head is a lighter red or blue so you can spot it even where the snakes cross. Running into your own body now ends the round, and it is a draw if both snakes do it on the same move.
 
-## Lab & Guide v0.9.0 · Language v0.11.2 (2026-10-25)
+## Language v0.11.2 · Lab & Guide v0.9.0 (2026-10-25)
 
 ### Changed
 
 - **Gentler Snake duel bites**: A bite on the other snake now takes just that snake's last segment, wherever your head enters its body, so one slip no longer costs most of a snake. You still earn a segment for each bite, and a snake cut down to its head still loses.
 - **Snakes cross in Snake duel**: Your head carries on through the other snake after a bite, and a cell both snakes hold shows as a red and blue checker. Biting yourself still cuts your snake at the bite.
 
-## Lab & Guide v0.8.3 · Language v0.11.2 (2026-10-25)
+## Language v0.11.2 · Lab & Guide v0.8.3 (2026-10-25)
 
 ### Changed
 
@@ -2140,7 +2177,7 @@ Updates to the Adder language, Lab and Guide.
 - **Centered and right-aligned draft**: A `Text` that shows `draft <- keyboard.line` with `.aligned(.center)` or `.aligned(.trailing)` now shows what you type instead of staying blank.
 - **Appending, clearing and truncating**: `append`, `clear` and `truncate` now refresh values and `Text` that depend on the String, just as assigning a new String does.
 
-## Lab & Guide v0.8.3 · Language v0.11.1 (2026-10-25)
+## Language v0.11.1 · Lab & Guide v0.8.3 (2026-10-25)
 
 ### Fixed
 
@@ -2151,7 +2188,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **More accurate frame budgets**: Programs with color updates and raster routines now include the full time needed to read the clock. A nearly full frame may need less work.
 
-## Lab & Guide v0.8.2 · Language v0.11.0 (2026-10-25)
+## Language v0.11.0 · Lab & Guide v0.8.2 (2026-10-25)
 
 ### Breaking
 
@@ -2167,19 +2204,19 @@ Updates to the Adder language, Lab and Guide.
 
 - **More careful frame check**: A raster routine that starts just before a frame and is slowed by the screen enough to still be running when the frame starts is now counted in that frame, so in rare cases a nearly full frame is refused where it used to compile. The example and benchmark programs are unchanged.
 
-## Lab & Guide v0.8.1 · Language v0.10.3 (2026-10-25)
+## Language v0.10.3 · Lab & Guide v0.8.1 (2026-10-25)
 
 ### Fixed
 
 - **Routines written as data bytes**: A `jsr` to a routine written as raw bytes, such as `.byte 96`, now compiles like the same routine written as `rts` instead of stopping with a storage error.
 
-## Lab & Guide v0.8.1 · Language v0.10.2 (2026-10-25)
+## Language v0.10.2 · Lab & Guide v0.8.1 (2026-10-25)
 
 ### Fixed
 
 - **No stray text selection**: Holding or dragging the C64 picture and its controls no longer selects the text around them.
 
-## Lab & Guide v0.8.0 · Language v0.10.2 (2026-10-25)
+## Language v0.10.2 · Lab & Guide v0.8.0 (2026-10-25)
 
 ### Added
 
@@ -2194,20 +2231,20 @@ Updates to the Adder language, Lab and Guide.
 
 - **Easier touch targets**: The control buttons and the joystick's Hold tag are at least 44 pixels tall to tap.
 
-## Lab & Guide v0.7.0 · Language v0.10.2 (2026-10-24)
+## Language v0.10.2 · Lab & Guide v0.7.0 (2026-10-24)
 
 ### Added
 
 - **Two-player Snake duel**: Steer red and blue snakes with two joysticks, eat food, bite off tails and grow by one segment for every meal and every bite of your rival, in a new playable example.
 - **Two browser controllers**: Play together in the Lab with the first gamepad on joystick 2 and the second on joystick 1.
 
-## Lab & Guide v0.6.0 · Language v0.10.2 (2026-10-24)
+## Language v0.10.2 · Lab & Guide v0.6.0 (2026-10-24)
 
 ### Fixed
 
 - **Mouse cursor edges**: A sprite that follows the mouse stays at the bottom of the picture when you keep moving down, instead of jumping above it.
 
-## Lab & Guide v0.6.0 · Language v0.10.1 (2026-10-24)
+## Language v0.10.1 · Lab & Guide v0.6.0 (2026-10-24)
 
 ### Added
 
@@ -2215,7 +2252,7 @@ Updates to the Adder language, Lab and Guide.
 - **Load local programs and disks**: Open a PRG, D64, D71 or D81 in the emulator while keeping your source project intact.
 - **Gamepads and touch controls**: Play with connected browser gamepads or the on-screen controller, with clear connection guidance and reliable button release.
 
-## Lab & Guide v0.5.53 · Language v0.10.1 (2026-10-24)
+## Language v0.10.1 · Lab & Guide v0.5.53 (2026-10-24)
 
 ### Fixed
 
@@ -2226,7 +2263,7 @@ Updates to the Adder language, Lab and Guide.
 - **Long-running comms logs**: The transmission count stops at 999 while new messages keep arriving and the sent status stays correct.
 - **Current authoring guidance**: The Guide clarifies bindings, strings, callbacks, jobs and costs, and Crew console explains sprite coordinates correctly.
 
-## Lab & Guide v0.5.52 · Language v0.10.0 (2026-10-24)
+## Language v0.10.0 · Lab & Guide v0.5.52 (2026-10-24)
 
 ### Breaking
 
@@ -2236,7 +2273,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Deadline help**: Get completion suggestions, argument hints and hover explanations for supported deadline headers, with complete examples in the Guide.
 
-## Lab & Guide v0.5.49 · Language v0.9.0 (2026-10-24)
+## Language v0.9.0 · Lab & Guide v0.5.49 (2026-10-24)
 
 ### Added
 
@@ -2246,7 +2283,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Clearer Pool callback errors**: Invalid callback forms now receive source-level errors instead of failing inside the compiler.
 
-## Lab & Guide v0.5.47 · Language v0.8.41 (2026-10-24)
+## Language v0.8.41 · Lab & Guide v0.5.47 (2026-10-24)
 
 ### Changed
 
@@ -2261,7 +2298,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Self-playing Snake**: The splash starts a Snake game that eats, grows and restarts on its own, with warm colors spread along its entire body.
 
-## Lab & Guide v0.5.46 · Language v0.8.41 (2026-10-24)
+## Language v0.8.41 · Lab & Guide v0.5.46 (2026-10-24)
 
 ### Added
 
@@ -2271,13 +2308,13 @@ Updates to the Adder language, Lab and Guide.
 
 - **Recent releases in the Lab**: The Lab's changelog now shows the five most recent releases.
 
-## Lab & Guide v0.5.45 · Language v0.8.41 (2026-10-24)
+## Language v0.8.41 · Lab & Guide v0.5.45 (2026-10-24)
 
 ### Changed
 
 - **Clearer bounds and ranges**: Read bounds and ranges more easily in Lab and VS Code: type brackets follow the type color, and range markers follow numbers. Comparisons, arrows and pipes keep their usual quiet styling.
 
-## Lab & Guide v0.5.44 · Language v0.8.40 (2026-10-24)
+## Language v0.8.40 · Lab & Guide v0.5.44 (2026-10-24)
 
 ### Added
 
@@ -2285,7 +2322,7 @@ Updates to the Adder language, Lab and Guide.
 - **Share complete settings**: Share related settings with interrupts using `Publication`. Each read gets a complete old or new value, and saved copies stay unchanged.
 - **Compile-time deadlines**: Set a deadline with `before(line:)`. Adder checks at compile time that a frame handler finishes, or a raster interrupt returns, before that line.
 
-## Lab & Guide v0.5.43 · Language v0.8.39 (2026-10-24)
+## Language v0.8.39 · Lab & Guide v0.5.43 (2026-10-24)
 
 ### Added
 
@@ -2298,7 +2335,7 @@ Updates to the Adder language, Lab and Guide.
 - **Read-only published values**: REU transfers can no longer overwrite a publication's current value. Copy it into a `var` when you need to edit it.
 - **Clearer error locations**: Read-only and interrupt errors now point to the calls you wrote and explain how to fix them.
 
-## Lab & Guide v0.5.42 · Language v0.8.38 (2026-10-24)
+## Language v0.8.38 · Lab & Guide v0.5.42 (2026-10-24)
 
 ### Added
 
@@ -2311,7 +2348,7 @@ Updates to the Adder language, Lab and Guide.
 - **Mapped REU transfers**: The reference evaluator now handles REU fetches and swaps into mapped memory correctly.
 - **Restored mapped outputs**: Mapped outputs now restore their values after a handler or REU transfer overwrites them, even when the output value hasn't changed.
 
-## Lab & Guide v0.5.41 · Language v0.8.37 (2026-10-24)
+## Language v0.8.37 · Lab & Guide v0.5.41 (2026-10-24)
 
 ### Added
 
@@ -2330,7 +2367,7 @@ Updates to the Adder language, Lab and Guide.
 - **List and action fixes**: Piped and direct sprite calculations now agree on positions. Character lists also work with formatted digits, and actions work through included files.
 - **Compact sprite positions**: Sprite positions using named numeric limits now compile as compactly as those using literal limits.
 
-## Lab & Guide v0.5.40 · Language v0.8.36 (2026-10-24)
+## Language v0.8.36 · Lab & Guide v0.5.40 (2026-10-24)
 
 ### Added
 
@@ -2341,13 +2378,13 @@ Updates to the Adder language, Lab and Guide.
 - **Correct sprite positions**: Fixed sprite positions in inline and piped calculations.
 - **Character lists and included actions**: `append` now accepts character lists with `digits()` results. Actions in included files work as they do in a single file.
 
-## Lab & Guide v0.5.39 · Language v0.8.35 (2026-10-24)
+## Language v0.8.35 · Lab & Guide v0.5.39 (2026-10-24)
 
 ### Added
 
 - **Actions in pipelines**: Use `action` for screen and region work inside a pipeline. `do(value, action)` runs the action once for the whole value, then passes that value onward.
 
-## Lab & Guide v0.5.38 · Language v0.8.34 (2026-10-24)
+## Language v0.8.34 · Lab & Guide v0.5.38 (2026-10-24)
 
 ### Added
 
@@ -2359,13 +2396,13 @@ Updates to the Adder language, Lab and Guide.
 - **Shared map calculations**: Compatible consecutive numeric maps now share intermediate work and memory.
 - **Consistent list semantics**: List calculations use standalone functions and explicit callbacks. Filtering keeps slot positions, and `count` counts present values, including `false`.
 
-## Lab & Guide v0.5.37 · Language v0.8.33 (2026-10-24)
+## Language v0.8.33 · Lab & Guide v0.5.37 (2026-10-24)
 
 ### Added
 
 - **Function pipes**: Pass a value into the next function with `|>` or the Commodore-friendly `:>`. Both spellings work with named functions and function values.
 
-## Lab & Guide v0.5.36 · Language v0.8.32 (2026-10-24)
+## Language v0.8.32 · Lab & Guide v0.5.36 (2026-10-24)
 
 ### Changed
 
@@ -2376,20 +2413,20 @@ Updates to the Adder language, Lab and Guide.
 
 - **Consistent REU fills**: REU fills now work through the command line and project API as well as standalone source.
 
-## Lab & Guide v0.5.35 · Language v0.8.31 (2026-10-23)
+## Language v0.8.31 · Lab & Guide v0.5.35 (2026-10-23)
 
 ### Fixed
 
 - **Steady iPhone address entry**: The Ultimate address input stays in place when the iPhone keyboard opens, making addresses easier to enter.
 - **Welcome waits for you**: The welcome screen no longer interrupts if you start using the Lab while it loads; open it yourself when you are ready.
 
-## Lab & Guide v0.5.34 · Language v0.8.31 (2026-10-23)
+## Language v0.8.31 · Lab & Guide v0.5.34 (2026-10-23)
 
 ### Fixed
 
 - **Steady phone address entry**: Ultimate address entry keeps focus as phone keyboards open or resize, and search fields in the top-bar menus stay usable.
 
-## Lab & Guide v0.5.33 · Language v0.8.31 (2026-10-23)
+## Language v0.8.31 · Lab & Guide v0.5.33 (2026-10-23)
 
 ### Changed
 
@@ -2402,19 +2439,19 @@ Updates to the Adder language, Lab and Guide.
 - **Finish image edits first**: Run, Save, downloads and project switching wait for accepted image edits. The Lab warns before leaving unsaved work and explains how to retry interrupted background tasks.
 - **Virtual disk files retained**: Changing REU settings keeps files already saved to the mounted virtual disk.
 
-## Lab & Guide v0.5.32 · Language v0.8.31 (2026-10-23)
+## Language v0.8.31 · Lab & Guide v0.5.32 (2026-10-23)
 
 ### Added
 
 - **REU hardware choices**: Choose a 128 KiB to 16 MiB REU in Lab or VS Code, with optional images and Commodore or Ultimate behavior. Lab checks image sizes and keeps mounted disks when restarting; a stock C64 remains the default.
 
-## Lab & Guide v0.5.31 · Language v0.8.31 (2026-10-23)
+## Language v0.8.31 · Lab & Guide v0.5.31 (2026-10-23)
 
 ### Added
 
 - **REU storage in Adder**: Detect an REU and its capacity, then store, fetch, swap, verify or fill byte windows across banks. Frame costs include DMA time; the Guide covers insufficient expansion memory.
 
-## Lab & Guide v0.5.30 · Language v0.8.30 (2026-10-23)
+## Language v0.8.30 · Lab & Guide v0.5.30 (2026-10-23)
 
 ### Added
 
@@ -2424,7 +2461,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Sprite and REU timing**: On NTSC, sprites now take their bus cycles at the right moments where one screen line ends and the next begins. REU transfers also leave the processor its turn on the bus when the video chip hands it back.
 
-## Lab & Guide v0.5.30 · Language v0.8.29 (2026-10-23)
+## Language v0.8.29 · Lab & Guide v0.5.30 (2026-10-23)
 
 ### Added
 
@@ -2432,7 +2469,7 @@ Updates to the Adder language, Lab and Guide.
 - **Library inspection and help**: Inspect library functions and requirements in the CLI or Lab; completions, signatures and hovers use the same interface and refresh when it changes.
 - **Compiled library example**: Try Compiled Math Lab to call a shared library and see its results. The Guide covers building, inspecting and using libraries with the installed CLI, plus assembly callers.
 
-## Lab & Guide v0.5.29 · Language v0.8.28 (2026-10-23)
+## Language v0.8.28 · Lab & Guide v0.5.29 (2026-10-23)
 
 ### Added
 
@@ -2448,49 +2485,49 @@ Updates to the Adder language, Lab and Guide.
 
 - **Installed CLI examples**: Follow library and assembly examples using installed `adder` commands and local files, with instructions for copying generated bindings and loading both programs.
 
-## Lab & Guide v0.5.26 · Language v0.8.23 (2026-10-22)
+## Language v0.8.23 · Lab & Guide v0.5.26 (2026-10-22)
 
 ### Changed
 
 - **Shared message endings**: Repeated message endings take less space. Snake saves 72 bytes without extra memory or slower startup or frames; source costs still count all executed work.
 
-## Lab & Guide v0.5.26 · Language v0.8.22 (2026-10-22)
+## Language v0.8.22 · Lab & Guide v0.5.26 (2026-10-22)
 
 ### Changed
 
 - **Less loop setup**: Some short loops that mark or shift list entries need less setup, without using more memory or slowing startup.
 
-## Lab & Guide v0.5.26 · Language v0.8.21 (2026-10-22)
+## Language v0.8.21 · Lab & Guide v0.5.26 (2026-10-22)
 
 ### Changed
 
 - **Smaller wrapping updates**: Some bounded wrapping counter updates compile to smaller, faster code while preserving the same values and checks.
 
-## Lab & Guide v0.5.26 · Language v0.8.20 (2026-10-22)
+## Language v0.8.20 · Lab & Guide v0.5.26 (2026-10-22)
 
 ### Changed
 
 - **C64 keyboard and joystick**: Open or hide on-screen C64 keyboard and Joystick 2 controls, with latched directions, sticky modifiers and key banks. They open by default on touch screens; a shorter layout leaves more screen space.
 
-## Lab & Guide v0.5.25 · Language v0.8.20 (2026-10-22)
+## Language v0.8.20 · Lab & Guide v0.5.25 (2026-10-22)
 
 ### Changed
 
 - **Fewer repeated color fills**: Setting a constant screen color with constant row, column or region accents avoids redundant per-frame fills; Adder draws those accents at startup.
 
-## Lab & Guide v0.5.25 · Language v0.8.19 (2026-10-22)
+## Language v0.8.19 · Lab & Guide v0.5.25 (2026-10-22)
 
 ### Changed
 
 - **Lighter C64 emulation**: The C64 emulator uses less temporary memory and copies less at breakpoints. Cycle counts follow what happens on the bus, and `sei` now blocks an interrupt that arrives while the video chip has paused the processor.
 
-## Lab & Guide v0.5.24 · Language v0.8.19 (2026-10-22)
+## Language v0.8.19 · Lab & Guide v0.5.24 (2026-10-22)
 
 ### Fixed
 
 - **Accessible CLI help**: The command-line Guide replaces an inaccessible repository link while keeping public cost documentation and built-in command help available.
 
-## Lab & Guide v0.5.23 · Language v0.8.19 (2026-10-22)
+## Language v0.8.19 · Lab & Guide v0.5.23 (2026-10-22)
 
 ### Changed
 
@@ -2498,38 +2535,54 @@ Updates to the Adder language, Lab and Guide.
 - **Single assembly view**: The cost pane shows authored assembly once, with source links, branch navigation and cost figures still available.
 - **CLI quick reference**: The Guide adds a quick CLI reference for projects, compilation, costs, formatting and the language server, linked from Quickstart and supported by fuller command help.
 
-## Lab & Guide v0.5.22 · Language v0.8.19 (2026-10-22)
+## Language v0.8.19 · Lab & Guide v0.5.22 (2026-10-22)
 
 ### Changed
 
 - **Project checks in VS Code**: VS Code checks included files in their project context, finds shared declarations, labels and assets, and keeps inline costs attached to the right source when switching files or reusing builds.
 - **Costs beside your code**: Click compact cost hints beside your code. The pane shows source costs, indented assembly and scrollable project totals; an optional editor frame summary starts off.
 - **Language help without builds**: Get completions, signatures, hovers and navigation without building or loading assets, even with incomplete calls. Hovering no longer measures costs, and unused-`fast` checks avoid compilation.
-
 - **Loop and byte examples**: The Guide explains loops with changing ends. Examples use blank-font padding in the splash and shorter room and character-map code in Undercrypt.
 
-## Lab & Guide v0.5.21 · Language v0.8.16 (2026-10-22)
+## Language v0.8.19 · Lab & Guide v0.5.16 (2026-10-22)
+
+### Changed
+
+- **Leaner record lists**: Adder stores a list of records in whichever form saves memory or CPU cycles, as long as no other program cost goes up.
+
+## Language v0.8.18 · Lab & Guide v0.5.16 (2026-10-22)
+
+### Changed
+
+- **Shared output calculations**: Related outputs can share an integer calculation, making some programs smaller or faster without extra storage or slower startup.
+
+## Language v0.8.17 · Lab & Guide v0.5.16 (2026-10-22)
+
+### Changed
+
+- **Shared output change checks**: Related consecutive outputs can share change checks without changing timing or order. Signal Test saves 16 program bytes and 20 worst-case frame cycles.
+
+## Language v0.8.16 · Lab & Guide v0.5.21 (2026-10-22)
 
 ### Changed
 
 - **Snake and Classics**: Conduit is now Snake in Classics, alongside Jupiter Lander, Mystify and Plasma after the learning path; all four remain on the examples disk.
 
-## Lab & Guide v0.5.20 · Language v0.8.16 (2026-10-22)
+## Language v0.8.16 · Lab & Guide v0.5.20 (2026-10-22)
 
 ### Changed
 
 - **Source and assembly together**: Explore bytes, cycles and assembly for each source file, follow branches and copy selections. Cost views follow unsaved edits, and the Lab frame meter links to busy code.
-
 - **Compact toolbar in narrow windows**: Narrow windows move Hot load and downloads into More, keeping primary commands on one row. Phones group Guide and device actions there; wide windows keep dedicated controls.
 
-## Lab & Guide v0.5.19 · Language v0.8.16 (2026-10-22)
+## Language v0.8.16 · Lab & Guide v0.5.19 (2026-10-22)
 
 ### Changed
 
 - **Editor options nearby**: Formatting, wrapping, text size and phone cost visibility sit beside the editor, with Options on phones; desktop About and release notes sit beside Guide and Ko-fi.
 - **Compact build status**: Running status and build figures share one compact line; scroll the figures on narrow screens with touch or keyboard to reach every value.
 
-## Lab & Guide v0.5.18 · Language v0.8.16 (2026-10-22)
+## Language v0.8.16 · Lab & Guide v0.5.18 (2026-10-22)
 
 ### Changed
 
@@ -2539,32 +2592,14 @@ Updates to the Adder language, Lab and Guide.
 
 - **Single button outlines**: Disabled toolbar buttons keep one clean outline while retaining their larger touch targets.
 
-## Lab & Guide v0.5.17 · Language v0.8.16 (2026-10-22)
+## Language v0.8.16 · Lab & Guide v0.5.17 (2026-10-22)
 
 ### Changed
 
 - **Grouped commands and status**: Project, run, download and help actions stay grouped, while status and build figures move below the workspace; phones use a compact Stats control.
 - **Easier menu navigation**: Menus stay within the window, support keyboard navigation and restore focus when closed; larger touch targets and one More destination simplify About and release history.
 
-## Lab & Guide v0.5.16 · Language v0.8.19 (2026-10-22)
-
-### Changed
-
-- **Leaner record lists**: Adder stores a list of records in whichever form saves memory or CPU cycles, as long as no other program cost goes up.
-
-## Lab & Guide v0.5.16 · Language v0.8.18 (2026-10-22)
-
-### Changed
-
-- **Shared output calculations**: Related outputs can share an integer calculation, making some programs smaller or faster without extra storage or slower startup.
-
-## Lab & Guide v0.5.16 · Language v0.8.17 (2026-10-22)
-
-### Changed
-
-- **Shared output change checks**: Related consecutive outputs can share change checks without changing timing or order. Signal Test saves 16 program bytes and 20 worst-case frame cycles.
-
-## Lab & Guide v0.5.16 · Language v0.8.16 (2026-10-22)
+## Language v0.8.16 · Lab & Guide v0.5.16 (2026-10-22)
 
 ### Added
 
@@ -2578,13 +2613,7 @@ Updates to the Adder language, Lab and Guide.
 - **Keyboard checks and timer reads**: Keyboard `stroke` and `dropped` conditions avoid copying six-byte records; multi-byte variables changed by timer interrupts recheck the high byte to avoid mixed values.
 - **Colors for text rows**: Color a text-row slice with one `Color` value using `System.screen.color[row][a..<b] <- color`, alongside assembly that leaves its screen addresses and variables alone.
 
-## Lab & Guide v0.5.13 · Language v0.8.13 (2026-10-22)
-
-### Changed
-
-- **Keyboard and joystick guidance**: The Guide explains how joysticks share keyboard wiring, which combinations can cause misleading key readings, and how to test supported controls.
-
-## Lab & Guide v0.5.15 · Language v0.8.15 (2026-10-22)
+## Language v0.8.15 · Lab & Guide v0.5.15 (2026-10-22)
 
 ### Added
 
@@ -2596,25 +2625,25 @@ Updates to the Adder language, Lab and Guide.
 
 - **Faster table and grid loops**: Stepped reads from 256-entry tables can run faster in loops and `.map(...)`. Short inner loops over 2D screen and color grids can match hand-written speed.
 
-## Lab & Guide v0.5.14 · Language v0.8.14 (2026-10-22)
+## Language v0.8.14 · Lab & Guide v0.5.14 (2026-10-22)
 
 ### Changed
 
 - **Smaller private byte updates**: Eligible private byte increments and decrements use one instruction. The private-field example drops from 22 to 16 cycles and saves eight bytes; the Guide reflects these costs.
 
-## Lab & Guide v0.5.13 · Language v0.8.13 (2026-10-22)
+## Language v0.8.13 · Lab & Guide v0.5.13 (2026-10-22)
 
 ### Changed
 
 - **Keyboard and joystick guidance**: The Guide explains how joysticks share keyboard wiring, which combinations can cause misleading key readings, and how to test supported controls.
 
-## Lab & Guide v0.5.12 · Language v0.8.13 (2026-10-22)
+## Language v0.8.13 · Lab & Guide v0.5.12 (2026-10-22)
 
 ### Fixed
 
 - **Reliable graphics startup**: Large projects initialize sprites, fonts and screens correctly and restore their original contents when you run the program again.
 
-## Lab & Guide v0.5.12 · Language v0.8.12 (2026-10-22)
+## Language v0.8.12 · Lab & Guide v0.5.12 (2026-10-22)
 
 ### Changed
 
@@ -2623,13 +2652,13 @@ Updates to the Adder language, Lab and Guide.
 - **Cheaper frame updates**: Values written every frame cost less to update, while change events, histories and device writes keep their existing behavior.
 - **Updated frame cost examples**: The Guide's oversized-frame messages now reflect the smaller generated programs.
 
-## Lab & Guide v0.5.11 · Language v0.8.11 (2026-10-21)
+## Language v0.8.11 · Lab & Guide v0.5.11 (2026-10-21)
 
 ### Added
 
 - **Code navigation in the Lab**: Use `F12` for definitions and `include` files; the Lab also adds references, renaming, a symbol outline, cross-file read/write highlights and compiler-checked fixes.
 
-## Lab & Guide v0.5.10 · Language v0.8.11 (2026-10-21)
+## Language v0.8.11 · Lab & Guide v0.5.10 (2026-10-21)
 
 ### Added
 
@@ -2640,7 +2669,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Binding details on hover**: Lab hovers for `const`, `var` and `<-` bindings show resolved types alongside hardware, function and cost details.
 
-## Lab & Guide v0.5.9 · Language v0.8.10 (2026-10-21)
+## Language v0.8.10 · Lab & Guide v0.5.9 (2026-10-21)
 
 ### Changed
 
@@ -2650,7 +2679,7 @@ Updates to the Adder language, Lab and Guide.
 - **Accurate list memory checks**: Memory checks now count lists filled at startup and how data lines up, keep ordinary data out of the C64's I/O addresses, and accept programs whose final memory layout fits.
 - **Clearer video standard errors**: The emulator rejects unsupported video standards with a clear error, leaving the running machine and pending audio unchanged.
 
-## Lab & Guide v0.5.8 · Language v0.8.9 (2026-10-21)
+## Language v0.8.9 · Lab & Guide v0.5.8 (2026-10-21)
 
 ### Changed
 
@@ -2658,7 +2687,7 @@ Updates to the Adder language, Lab and Guide.
 - **Reliable timer program compilation**: Timer programs compile correctly when they need private temporary storage, and working-memory reports match the bytes actually reserved.
 - **Quicker native keyboard input**: The native keyboard editor leaves more frame time for other work alongside assembly and interrupts on PAL and NTSC, with unchanged typing behavior.
 
-## Lab & Guide v0.5.8 · Language v0.8.8 (2026-10-21)
+## Language v0.8.8 · Lab & Guide v0.5.8 (2026-10-21)
 
 ### Changed
 
@@ -2666,7 +2695,7 @@ Updates to the Adder language, Lab and Guide.
 - **See what calls change**: Call costs and hovers describe changes with the names you wrote, with exact fields, ranges and helper details available when needed.
 - **Clearer inspector costs**: The inspector separates each line's own bytes from work it shares with other lines or leaves for later, and labels costs that are unknown, declared, trusted or per loop turn.
 
-## Lab & Guide v0.5.7 · Language v0.8.7 (2026-10-21)
+## Language v0.8.7 · Lab & Guide v0.5.7 (2026-10-21)
 
 ### Changed
 
@@ -2675,7 +2704,7 @@ Updates to the Adder language, Lab and Guide.
 - **Accurate text frame errors**: When text takes too long to draw in one frame, the error shows the frame limit and the cycles needed, without false overlap errors. Adder also stops retrying text options that are already turned off.
 - **Expansion reads and project loading**: The emulator reads back expansion-port writes when no cartridge owns `$DE00` through `$DFFF`. Projects load faster by skipping dependency and build folders.
 
-## Lab & Guide v0.5.7 · Language v0.8.6 (2026-10-21)
+## Language v0.8.6 · Lab & Guide v0.5.7 (2026-10-21)
 
 ### Added
 
@@ -2692,13 +2721,13 @@ Updates to the Adder language, Lab and Guide.
 - **Cheaper repeated frame events**: Repeated frame events with the same interval can use less code and memory while keeping their schedules.
 - **Cheaper list fills**: Loops that write fixed numbers into lists need less temporary storage and address setup, with existing index and value checks preserved.
 
-## Lab & Guide v0.5.7 · Language v0.8.5 (2026-10-21)
+## Language v0.8.5 · Lab & Guide v0.5.7 (2026-10-21)
 
 ### Changed
 
 - **Release notes on return visits**: Returning to the Lab after an unseen release opens the Welcome dialog's `Changelog` tab, and dismissing it marks the entry as read.
 
-## Lab & Guide v0.5.6 · Language v0.8.5 (2026-10-20)
+## Language v0.8.5 · Lab & Guide v0.5.6 (2026-10-20)
 
 ### Changed
 
@@ -2708,7 +2737,7 @@ Updates to the Adder language, Lab and Guide.
 - **Correct snapshots and failure locations**: Local constants in mutable helpers keep values captured before a parameter changes, and failed result checks point to the helper's result line.
 - **Correct values in shared methods**: Methods shared across different value bounds preserve each call's values correctly, including text rows and event counters.
 
-## Lab & Guide v0.5.6 · Language v0.8.4 (2026-10-20)
+## Language v0.8.4 · Lab & Guide v0.5.6 (2026-10-20)
 
 ### Changed
 
@@ -2719,27 +2748,27 @@ Updates to the Adder language, Lab and Guide.
 - **Smaller repeated printing**: Fixed-text printing, short left-aligned lines and stable-row fills need less repeated work. Hello World uses less program and working memory.
 - **Correct method receiver snapshots**: Read-only methods keep the original receiver value when a later argument changes that same object.
 
-## Lab & Guide v0.5.6 · Language v0.8.3 (2026-10-20)
+## Language v0.8.3 · Lab & Guide v0.5.6 (2026-10-20)
 
 ### Changed
 
 - **Larger source files**: Large `.adder` files and comments are no longer capped at 65,535 characters; compiled `.prg` files still have to fit the C64's memory.
 - **Simpler Language Reference**: The Language Reference uses examples and keyword/operator tables instead of BNF boxes and a separate Grammar Summary chapter.
 
-## Lab & Guide v0.5.5 · Language v0.8.2 (2026-10-20)
+## Language v0.8.2 · Lab & Guide v0.5.5 (2026-10-20)
 
 ### Added
 
 - **Disk and cartridge exports**: Export PRG, D64, D71, D81, Magic Desk or EasyFlash projects from the Lab or command line, including companion data and auto-booting cartridges. No extra disk tool is needed.
 - **File operations and saved state**: Use virtual drives 8 through 11 for file operations, bounded streams on C64 hardware, and bundled ROM assets in cartridges. Snapshots keep disks and open files; project reloads keep saved files.
 
-## Lab & Guide v0.5.4 · Language v0.8.1 (2026-10-20)
+## Language v0.8.1 · Lab & Guide v0.5.4 (2026-10-20)
 
 ### Added
 
 - **Standalone Adder command**: Create projects with `adder new`, including Sprite & Sound, Text & Input, Bitmap Canvas and Minimal templates. Compile, inspect costs and format source from the command line.
 
-## Lab & Guide v0.5.3 · Language v0.8.1 (2026-10-20)
+## Language v0.8.1 · Lab & Guide v0.5.3 (2026-10-20)
 
 ### Changed
 
@@ -2748,13 +2777,13 @@ Updates to the Adder language, Lab and Guide.
 - **Faster five-digit formatting**: Formatting 16-bit scores and counters with `.digits(5)` saves 350 to 850 cycles per call, leaving more frame time for HUD updates.
 - **Smaller, faster disk files**: Sparse `Disk.save` and `Disk.load` data cuts 1541 save sizes and transfer times by 40% to 85%, with file-integrity checks on load.
 
-## Lab & Guide v0.5.2 · Language v0.8.0 (2026-10-20)
+## Language v0.8.0 · Lab & Guide v0.5.2 (2026-10-20)
 
 ### Added
 
 - **Delete saved browser projects**: Delete old browser projects with the button beside each entry under `Project` > `Saved in this browser`.
 
-## Lab & Guide v0.5.1 · Language v0.8.0 (2026-10-19)
+## Language v0.8.0 · Lab & Guide v0.5.1 (2026-10-19)
 
 ### Added
 
@@ -2768,7 +2797,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Clearer starter examples**: Early `Learn Adder` examples put the main idea at the top with less setup.
 
-## Lab & Guide v0.4.2 · Language v0.7.0 (2026-10-19)
+## Language v0.7.0 · Lab & Guide v0.4.2 (2026-10-19)
 
 ### Added
 
@@ -2778,7 +2807,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Easier Desktop window controls**: Desktop title bars and close buttons are easier to grab, and Port 2 joysticks can move the cursor and drag windows alongside the 1351 mouse.
 
-## Lab & Guide v0.4.1 · Language v0.6.0 (2026-10-18)
+## Language v0.6.0 · Lab & Guide v0.4.1 (2026-10-18)
 
 ### Added
 
@@ -2803,7 +2832,7 @@ Updates to the Adder language, Lab and Guide.
 - **Trailing spaces in keyboard input**: Submitted keyboard lines keep trailing spaces and their exact lengths.
 - **Steadier mouse and paddle tracking**: The emulator tracks the 1351 mouse and paddles more steadily, without startup jumps.
 
-## Lab & Guide v0.2.0 · Language v0.3.0 (2026-10-17)
+## Language v0.3.0 · Lab & Guide v0.2.0 (2026-10-17)
 
 ### Added
 
@@ -2819,7 +2848,7 @@ Updates to the Adder language, Lab and Guide.
 - **Expanded learning examples**: Updated `Engine Room`, `Jupiter Lander`, `Deck Patrol` and `Crew Console` demonstrate SID filtering, `Rect.overlaps` hitboxes, `Pool` + `Cooldown` particle sparks and windowed drawing.
 - **Clearer project entry badges**: Multi-file projects show an `entry` badge on the main file's editor tab and file-tree row, replacing the dot indicator.
 
-## Lab & Guide v0.1.3 · Language v0.1.0 (2026-10-17)
+## Language v0.1.0 · Lab & Guide v0.1.3 (2026-10-17)
 
 ### Changed
 
@@ -2829,13 +2858,13 @@ Updates to the Adder language, Lab and Guide.
 
 - **Ready-to-use artwork declarations**: Asset Studio tile entries copy `Picture(...)` declarations ready to use, and new layers inherit the entry's chosen color.
 
-## Lab & Guide v0.1.2 · Language v0.1.0 (2026-10-17)
+## Language v0.1.0 · Lab & Guide v0.1.2 (2026-10-17)
 
 ### Added
 
 - **Artwork drawing tools**: Draw, fill, move, wrap, flip or clear artwork in Atlas & Charset Studio, with undo/redo, clickable neighboring previews and saved zoom/tool settings.
 
-## Lab & Guide v0.1.1 · Language v0.1.0 (2026-10-17)
+## Language v0.1.0 · Lab & Guide v0.1.1 (2026-10-17)
 
 ### Added
 
@@ -2845,7 +2874,7 @@ Updates to the Adder language, Lab and Guide.
 
 - **Refreshed example artwork**: Built-in examples have refreshed sprites, character sets and project descriptions.
 
-## Lab & Guide v0.1.0 · Language v0.1.0 (2026-10-16)
+## Language v0.1.0 · Lab & Guide v0.1.0 (2026-10-16)
 
 ### Added
 
