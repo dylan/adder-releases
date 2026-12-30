@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.14 · Lab & Guide v0.41.1 (2026-12-30)
+
+### Fixed
+
+- **Local constants keep their value**: A local constant keeps the value it read from a binding when its declaration ran, even if you pass the saved value through another name or the binding gives a different answer later.
+
 ## Language v0.85.13 · Lab & Guide v0.41.1 (2026-12-30)
 
 ### Fixed
