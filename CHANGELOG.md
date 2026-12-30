@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.15 · Lab & Guide v0.41.1 (2026-12-30)
+
+### Fixed
+
+- **Give a record new field values**: You can swap or shift fields in one assignment, using the values each input sees when it runs. If an input fails, Adder skips the replacement and keeps any changes that already took effect.
+
 ## Language v0.85.14 · Lab & Guide v0.41.1 (2026-12-30)
 
 ### Fixed
