@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.16 · Lab & Guide v0.41.1 (2026-12-30)
+
+### Improved
+
+- **Build large calculations faster**: Some programs that divide by a fixed number now build faster and use the same space and time on the C64.
+
 ## Language v0.85.15 · Lab & Guide v0.41.1 (2026-12-30)
 
 ### Fixed
