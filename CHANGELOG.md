@@ -2,6 +2,14 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.17 · Lab & Guide v0.41.2 (2026-12-30)
+
+### Fixed
+
+- **Sample a field safely**: A sample that needs a check for a missing record now waits until that check passes, even when you put the sample on its own line.
+- **Use local names in samples**: A sample can use a name you declare in the same branch of its input.
+- **Find a bad index sooner**: A sample reports an invalid index on the line that reads it, even when a later condition skips the result.
+
 ## Language v0.85.16 · Lab & Guide v0.41.1 (2026-12-30)
 
 ### Improved
