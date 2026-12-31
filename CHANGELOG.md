@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.20 · Lab & Guide v0.41.4 (2026-12-30)
+
+### Fixed
+
+- **Reading a Ring**: A read through a binding keeps its starting value. A read from storage includes changes up to the point the item is removed.
+
 ## Language v0.85.19 · Lab & Guide v0.41.3 (2026-12-30)
 
 ### Fixed
