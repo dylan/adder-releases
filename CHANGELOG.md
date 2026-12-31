@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.19 · Lab & Guide v0.41.3 (2026-12-30)
+
+### Fixed
+
+- **Keep each scheduled write**: A clocked output now writes on each tick, even when the value stays the same. If a later output would replace a scheduled register write, the earlier write still reaches the chip at its next frame opening.
+
 ## Language v0.85.18 · Lab & Guide v0.41.3 (2026-12-30)
 
 ### Fixed
