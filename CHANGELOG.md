@@ -2,6 +2,16 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.23 · Lab & Guide v0.41.6 (2026-12-31)
+
+### Fixed
+
+- **Find the next line after unfinished text**: An unfinished string leaves the next line available for editing. The outline selects the whole name you wrote, including accents.
+
+### Changed
+
+- **See startup progress in VS Code**: Enable 256 KiB of RAM expansion in the emulator to see Deep scroll’s progress message while it builds the starfield.
+
 ## Language v0.85.22 · Lab & Guide v0.41.6 (2026-12-31)
 
 ### Fixed
