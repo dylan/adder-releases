@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.24 · Lab & Guide v0.41.6 (2026-12-31)
+
+### Fixed
+
+- **Reading colors in memory**: A helper sees the color a handler just changed, and each output watches the byte that holds its color.
+
 ## Language v0.85.23 · Lab & Guide v0.41.6 (2026-12-31)
 
 ### Fixed
