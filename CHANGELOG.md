@@ -2,6 +2,13 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.22 · Lab & Guide v0.41.6 (2026-12-31)
+
+### Fixed
+
+- **Starting values in structs**: Fields now use the same checked inputs and defaults whether you write the struct name or leave it out.
+- **Reading a saved record**: After you load a record from disk, calculations use the field values you saved.
+
 ## Language v0.85.21 · Lab & Guide v0.41.5 (2026-12-30)
 
 ### Fixed
