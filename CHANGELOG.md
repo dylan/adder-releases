@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.21 · Lab & Guide v0.41.5 (2026-12-30)
+
+### Fixed
+
+- **Changing flags in memory**: The editor suggests changes you can make and keeps arguments you have already typed. Messages explain how to update a flag at a memory address.
+
 ## Language v0.85.20 · Lab & Guide v0.41.4 (2026-12-30)
 
 ### Fixed
