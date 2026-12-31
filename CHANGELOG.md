@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.18 · Lab & Guide v0.41.3 (2026-12-30)
+
+### Fixed
+
+- **Pass the current list to a function**: After a handler changes a list in RAM, an ordinary output now sees the change whether it reads an item directly or passes the list to a function.
+
 ## Language v0.85.17 · Lab & Guide v0.41.2 (2026-12-30)
 
 ### Fixed
