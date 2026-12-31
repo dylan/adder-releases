@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.26 · Lab & Guide v0.42.1 (2026-12-31)
+
+### Fixed
+
+- **Matches and drawings**: A match now tells 1 and 257 apart. When a case replaces a grid with another drawing, the grid stays out of the new picture and returns in its own colors.
+
 ## Language v0.85.25 · Lab & Guide v0.42.1 (2026-12-31)
 
 ### Fixed
