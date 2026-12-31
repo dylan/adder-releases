@@ -2,6 +2,18 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.25 · Lab & Guide v0.42.1 (2026-12-31)
+
+### Fixed
+
+- **A clearer message about waits**: If a calculation tries to pause, Adder shows where to put the wait so it still delays the right action.
+
+## Language v0.85.24 · Lab & Guide v0.42.0 (2026-12-31)
+
+### Added
+
+- **Updates in the Lab**: When a new version is ready, the Lab shows a notice without interrupting your work. On phones you also have more room for code.
+
 ## Language v0.85.24 · Lab & Guide v0.41.6 (2026-12-31)
 
 ### Fixed
