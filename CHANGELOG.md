@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.28 · Lab & Guide v0.42.1 (2026-12-31)
+
+### Fixed
+
+- **Check a product before saving it**: If a product is too large, Adder stops before changing your result, even when a reading from memory falls outside its declared range.
+
 ## Language v0.85.27 · Lab & Guide v0.42.1 (2026-12-31)
 
 ### Fixed
