@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.27 · Lab & Guide v0.42.1 (2026-12-31)
+
+### Fixed
+
+- **Read a list after an output changes it**: A function now gets the same value as a direct read when an earlier output writes to the list.
+
 ## Language v0.85.26 · Lab & Guide v0.42.1 (2026-12-31)
 
 ### Fixed
