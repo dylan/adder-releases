@@ -2,6 +2,12 @@
 
 Updates to the Adder language, Lab and Guide.
 
+## Language v0.85.29 · Lab & Guide v0.42.1 (2026-12-31)
+
+### Fixed
+
+- **Use a match in a condition**: You can put a match directly in an if test. The editor suggests how to finish the match before it asks for the rest of the test.
+
 ## Language v0.85.28 · Lab & Guide v0.42.1 (2026-12-31)
 
 ### Fixed
